@@ -53,7 +53,7 @@ test.describe('Tier 2 — Security headers & CSP', () => {
   });
 
   test('SEC-03: static images are served with a long immutable cache', async ({ request }) => {
-    const res = await request.get('/images/logo-cpuhouse.jpg');
+    const res = await request.get('/images/logo-cpuhouse-azul.jpg');
     expect(res.headers()['cache-control']).toBe('public, max-age=31536000, immutable');
   });
 

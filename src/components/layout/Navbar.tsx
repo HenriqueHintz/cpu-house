@@ -68,16 +68,14 @@ export function Navbar() {
           onClick={closeDrawer}
           className="flex items-center gap-3 rounded-lg py-1 pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
-          <span className="flex h-10 w-10 2xl:h-11 2xl:w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/20 bg-white shadow-xs">
-            <Image
-              src={COMPANY.logo.src}
-              alt={COMPANY.logo.alt}
-              width={44}
-              height={44}
-              priority
-              className="h-full w-full scale-[1.06] object-cover"
-            />
-          </span>
+          <Image
+            src={COMPANY.logo.markSrc}
+            alt={COMPANY.logo.alt}
+            width={152}
+            height={160}
+            priority
+            className="h-10 w-auto shrink-0 2xl:h-11"
+          />
           <span className="flex flex-col leading-tight">
             <span className="text-base 2xl:text-[17px] font-bold tracking-tight text-white">
               {COMPANY.name}

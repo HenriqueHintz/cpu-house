@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import type { ReactNode } from 'react';
 
 export function Reveal({
@@ -14,7 +14,7 @@ export function Reveal({
   delay?: number;
   as?: 'div' | 'li';
 }) {
-  const Component = as === 'li' ? motion.li : motion.div;
+  const Component = as === 'li' ? m.li : m.div;
   return (
     <Component
       className={className}

@@ -44,7 +44,9 @@ export const COMPANY = {
   shortDescription:
     'Consultoria e infraestrutura de TI desde 2007: servidores Linux, controle de internet, e-mail corporativo, backup em nuvem adequado à LGPD e manutenção preventiva.',
   logo: {
-    src: '/images/logo-cpuhouse.jpg',
+    src: '/images/logo-cpuhouse-azul.jpg',
+    // White mark on transparent background, for the dark navbar and footer.
+    markSrc: '/images/logo-cpuhouse-branco.png',
     alt: 'CPU House — Consultoria e Soluções em TI',
     width: 1024,
     height: 1024,

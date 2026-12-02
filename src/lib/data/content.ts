@@ -208,9 +208,9 @@ export const TEAM = [
   },
   {
     name: 'Moisés Dantas',
-    role: 'Analista de Suporte',
-    bio: 'Diagnóstico de estações, inventário técnico e suporte remoto ágil.',
-    photo: '/images/team-moises-dantas.jpg',
+    role: 'Analista de Infraestrutura de TI',
+    bio: 'Administração de servidores Windows e Linux, virtualização VMware, rotinas de backup e sustentação de ERPs (TOTVS e Senior).',
+    photo: '/images/team-moises-dantas-2026.jpg',
   },
 ].map((m) => ({
   ...m,

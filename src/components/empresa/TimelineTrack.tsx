@@ -1,9 +1,7 @@
 'use client';
 
-import { useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
+import { useEffect, useRef } from 'react';
+import { loadGsap } from '@/lib/motion/gsap';
 
 export interface TimelineEntry {
   year: string;
@@ -14,32 +12,37 @@ export function TimelineTrack({ items }: { items: readonly TimelineEntry[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
 
-  useGSAP(
-    () => {
-      if (!containerRef.current || !progressRef.current) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        gsap.set(progressRef.current, { scaleY: 1 });
-        return;
-      }
+  useEffect(() => {
+    // Under reduced motion the beam keeps its default full height (no transform).
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-      gsap.registerPlugin(ScrollTrigger);
-      gsap.fromTo(
-        progressRef.current,
-        { scaleY: 0.08 },
-        {
-          scaleY: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: 'top 75%',
-            end: 'bottom 55%',
-            scrub: 0.5,
-          },
-        }
-      );
-    },
-    { scope: containerRef }
-  );
+    let ctx: { revert: () => void } | null = null;
+    let disposed = false;
+    void loadGsap().then(({ gsap }) => {
+      if (disposed || !containerRef.current || !progressRef.current) return;
+      ctx = gsap.context(() => {
+        gsap.fromTo(
+          progressRef.current,
+          { scaleY: 0.08 },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: containerRef.current,
+              start: 'top 75%',
+              end: 'bottom 55%',
+              scrub: 0.5,
+            },
+          }
+        );
+      }, containerRef);
+    });
+
+    return () => {
+      disposed = true;
+      ctx?.revert();
+    };
+  }, []);
 
   return (
     <div ref={containerRef} className="relative max-w-3xl pl-8 sm:pl-10">

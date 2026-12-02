@@ -1,9 +1,7 @@
 'use client';
 
-import { Fragment, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
+import { Fragment, useEffect, useRef } from 'react';
+import { loadGsap } from '@/lib/motion/gsap';
 
 export function WordReveal({
   text,
@@ -19,48 +17,56 @@ export function WordReveal({
   const headingRef = useRef<HTMLHeadingElement>(null);
   const words = text.split(' ');
 
-  useGSAP(
-    () => {
-      if (!headingRef.current) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  useEffect(() => {
+    if (!headingRef.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-      gsap.registerPlugin(ScrollTrigger);
-      const wordNodes = headingRef.current.querySelectorAll('[data-word]');
-      if (!wordNodes.length) return;
+    let ctx: { revert: () => void } | null = null;
+    let disposed = false;
+    void loadGsap().then(({ gsap }) => {
+      if (disposed || !headingRef.current) return;
+      ctx = gsap.context(() => {
+        const wordNodes = headingRef.current!.querySelectorAll('[data-word]');
+        if (!wordNodes.length) return;
 
-      if (immediate) {
-        gsap.fromTo(
-          wordNodes,
-          { yPercent: 28 },
-          {
-            yPercent: 0,
-            duration: 0.65,
-            stagger: 0.035,
-            ease: 'power3.out',
-            clearProps: 'transform',
-          }
-        );
-      } else {
-        gsap.fromTo(
-          wordNodes,
-          { yPercent: 40 },
-          {
-            yPercent: 0,
-            duration: 0.6,
-            stagger: 0.03,
-            ease: 'power3.out',
-            clearProps: 'transform',
-            scrollTrigger: {
-              trigger: headingRef.current,
-              start: 'top 90%',
-              once: true,
-            },
-          }
-        );
-      }
-    },
-    { scope: headingRef, dependencies: [text, immediate] }
-  );
+        if (immediate) {
+          gsap.fromTo(
+            wordNodes,
+            { yPercent: 28 },
+            {
+              yPercent: 0,
+              duration: 0.65,
+              stagger: 0.035,
+              ease: 'power3.out',
+              clearProps: 'transform',
+            }
+          );
+        } else {
+          gsap.fromTo(
+            wordNodes,
+            { yPercent: 40 },
+            {
+              yPercent: 0,
+              duration: 0.6,
+              stagger: 0.03,
+              ease: 'power3.out',
+              clearProps: 'transform',
+              scrollTrigger: {
+                trigger: headingRef.current,
+                start: 'top 90%',
+                once: true,
+              },
+            }
+          );
+        }
+      }, headingRef);
+    });
+
+    return () => {
+      disposed = true;
+      ctx?.revert();
+    };
+  }, [text, immediate]);
 
   return (
     <Tag ref={headingRef} className={className}>

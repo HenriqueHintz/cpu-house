@@ -1,9 +1,8 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { motion, useMotionValue, useSpring } from 'motion/react';
+import { m, useMotionValue, useSpring } from 'motion/react';
+import { loadGsap } from '@/lib/motion/gsap';
 import { Cloud, Envelope, Link, Lock, NodeCube, Platform, Rack, SceneDefs, Shield } from '@/components/iso/iso';
 
 const RACK_TOP: [number, number] = [-22, -112];
@@ -54,31 +53,36 @@ export function HeroScene() {
     };
     if (fine) window.addEventListener('pointermove', onMove, { passive: true });
 
-    gsap.registerPlugin(ScrollTrigger);
-    const tween = gsap.to(wrapRef.current, {
-      scale: 0.86,
-      opacity: 0.35,
-      y: -24,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: wrapRef.current,
-        start: 'top 15%',
-        end: 'bottom top',
-        scrub: true,
-      },
+    let tween: { kill: () => void; scrollTrigger?: { kill: () => void } } | null = null;
+    let disposed = false;
+    void loadGsap().then(({ gsap }) => {
+      if (disposed) return;
+      tween = gsap.to(wrapRef.current, {
+        scale: 0.86,
+        opacity: 0.35,
+        y: -24,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: wrapRef.current,
+          start: 'top 15%',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
     });
 
     return () => {
+      disposed = true;
       window.removeEventListener('pointermove', onMove);
-      tween.scrollTrigger?.kill();
-      tween.kill();
+      tween?.scrollTrigger?.kill();
+      tween?.kill();
     };
   }, [rx, ry]);
 
   return (
     <div ref={wrapRef} aria-hidden="true" className="mx-auto w-full max-w-[230px] sm:max-w-[400px] lg:max-w-[520px]">
       <div style={{ perspective: '1200px' }}>
-        <motion.div
+        <m.div
           ref={sceneRef}
           style={{ rotateX: srx, rotateY: sry, transformStyle: 'preserve-3d' }}
         >
@@ -116,7 +120,7 @@ export function HeroScene() {
               <Envelope x={OBJECTS.envelope.x} y={OBJECTS.envelope.y} />
             </Floating>
           </svg>
-        </motion.div>
+        </m.div>
       </div>
     </div>
   );

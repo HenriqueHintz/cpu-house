@@ -21,16 +21,14 @@ export function Footer() {
               href="/"
               className="inline-flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#67E8F9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#071E2B]"
             >
-              <span className="flex h-11 w-11 2xl:h-12 2xl:w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#256282] bg-white shadow-xs">
-                <Image
-                  src={COMPANY.logo.src}
-                  alt={COMPANY.logo.alt}
-                  width={48}
-                  height={48}
-                  loading="eager"
-                  className="h-full w-full scale-[1.06] object-cover"
-                />
-              </span>
+              <Image
+                src={COMPANY.logo.markSrc}
+                alt={COMPANY.logo.alt}
+                width={152}
+                height={160}
+                loading="eager"
+                className="h-12 w-auto shrink-0 2xl:h-14"
+              />
               <span className="text-base 2xl:text-lg font-bold tracking-tight text-white">
                 {COMPANY.name}
               </span>

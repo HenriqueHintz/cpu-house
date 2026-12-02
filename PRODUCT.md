@@ -34,11 +34,11 @@ Avaliação por decisores B2B e gestores públicos tanto em celulares quanto em 
 
 - Voz em 1ª pessoa plural próxima, humana, direta e tecnicamente segura — sem clichês de IA (*"TI blindada"*, *"equipe 100% produtiva"*) e sem frases burocráticas de folheto.
 - Paleta institucional ancorada em azul-petróleo (`#0B4F6C`), ardósia escura (`#0F172A`) sobre superfícies claras (`#F8FAFC` e `#FFFFFF`), com ciano usado apenas em detalhes funcionais de destaque.
-- Equipe real apresentada pelo nome e foto: Cristiano Furtado (CEO), Davi Furtado (Analista de Suporte) e Moisés Dantas (Analista de Suporte).
+- Equipe real apresentada pelo nome e foto: Cristiano Furtado (CEO), Davi Furtado (Analista de Suporte) e Moisés Dantas (Analista de Infraestrutura de TI).
 
 ## Evidence on Hand
 
-- Logotipo oficial (`public/images/logo-cpuhouse.jpg`), retratos reais da equipe (`team-cristiano-furtado.jpg`, `team-davi-furtado.jpg`, `team-moises-dantas.jpg`), fotografias documentais de infraestrutura (`preventiva-diagnostico.webp`, `servicos-datacenter.webp`, `sol-firewall-fibra.webp`, `sol-backup-vault.webp`) e diagrama oficial de módulos do e-Cidade (`sol-ecidade-modulos.webp`).
+- Logotipo oficial (`public/images/logo-cpuhouse-azul.jpg`, e a versão branca sem fundo `logo-cpuhouse-branco.png` para o menu e o rodapé), retratos reais da equipe (`team-cristiano-furtado.jpg`, `team-davi-furtado.jpg`, `team-moises-dantas-2026.jpg`), fotografias documentais de infraestrutura (`preventiva-diagnostico.webp`, `servicos-datacenter.webp`, `sol-firewall-fibra.webp`, `sol-backup-vault.webp`) e diagrama oficial de módulos do e-Cidade (`sol-ecidade-modulos.webp`).
 - Histórico real (2007 varejo → 2014 consultoria/suporte → 2018 SaaS em nuvem → Hoje), participação ativa na comunidade de software livre (ASL, Open Invention Network, Fedora Brasil, Fedora Educacional, Ekaaty Linux, Sacix, Suporte Linux) e projetos sociais (Crianças Hackers com matérias no G1 e Rede Bahia, Casa Brasil, Texto Livre FALE/UFMG, Clube da Leitura).
 - Ausências que jamais devem ser inventadas: depoimentos fictícios, logotipos de clientes não autorizados, números de SLA não contratados ou preços fixos (planos são sempre *Sob consulta*).
 

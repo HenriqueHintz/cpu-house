@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   trailingSlash: false,
   skipTrailingSlashRedirect: true,
+  // Tailwind CSS is small (~13 KB): inline it so the first paint does not wait on a stylesheet request.
+  experimental: { inlineCss: true },
   images: {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 2678400, // 31 days for optimized images
