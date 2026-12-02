@@ -17,7 +17,7 @@ test.describe('Tier 4 — Real-World Corporate Buyer Journeys', () => {
     await page.goto('/');
 
     await expect(page.getByRole('heading', { level: 1 })).toContainText(
-      'Cuidamos da sua rede para sua empresa trabalhar em paz.'
+      'Auditamos, implantamos e mantemos toda a TI da sua empresa.'
     );
 
     await page.locator('a[href="/servicos/preventivas"]').first().click();

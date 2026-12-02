@@ -14,7 +14,7 @@ export function Hero() {
           </p>
 
           <h1 className="heading-hero mt-4 font-bold text-foreground">
-            Cuidamos da sua rede para sua empresa trabalhar em paz.
+            Auditamos, implantamos e mantemos toda a TI da sua empresa.
           </h1>
 
           <p className="text-lead mt-4 max-w-[46ch] text-foreground/80">

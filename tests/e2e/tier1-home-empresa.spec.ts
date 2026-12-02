@@ -311,7 +311,7 @@ test.describe('Tier 1 — Feature 6: Home Page (/)', () => {
 
     await expect(page.getByText(/CONSULTORIA E SOLUÇÕES EM TI\s*·\s*DESDE 2007/i).first()).toBeVisible();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'Cuidamos da sua rede para sua empresa trabalhar em paz.'
+      'Auditamos, implantamos e mantemos toda a TI da sua empresa.'
     );
     await expect(
       page.getByText(
