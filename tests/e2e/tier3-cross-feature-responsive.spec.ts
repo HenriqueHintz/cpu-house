@@ -211,6 +211,19 @@ test.describe('Tier 3 — Pairwise Cross-Feature, Responsive & Visual Audit Suit
 
     const h1 = page.getByRole('heading', { level: 1 });
     await expect(h1).toBeVisible();
+    // Let the route-entrance transition (app/template.tsx, y: 6 → 0) settle before taking the baseline.
+    // The SSR markup starts translated, so wait until no ancestor of the H1 is still offset (post-hydration).
+    await expect
+      .poll(() =>
+        h1.evaluate((el) => {
+          for (let n: Element | null = el; n; n = n.parentElement) {
+            const t = getComputedStyle(n).transform;
+            if (t !== 'none' && new DOMMatrix(t).m42 !== 0) return false;
+          }
+          return true;
+        })
+      )
+      .toBe(true);
     const h1BoxBefore = await h1.boundingBox();
     expect(h1BoxBefore).not.toBeNull();
     expect(h1BoxBefore!.y + h1BoxBefore!.height).toBeLessThanOrEqual(900);

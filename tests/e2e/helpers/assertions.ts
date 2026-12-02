@@ -59,6 +59,21 @@ export async function expectNoHorizontalOverflow(page: Page, contextLabel?: stri
 }
 
 export async function expectAllImagesValid(page: Page): Promise<void> {
+  // Lazy images outside the viewport are pending, not broken: force-load them before judging.
+  await page.evaluate(() =>
+    Promise.all(
+      Array.from(document.images)
+        .filter((img) => !img.complete)
+        .map((img) => {
+          img.loading = 'eager';
+          return new Promise((resolve) => {
+            img.addEventListener('load', resolve, { once: true });
+            img.addEventListener('error', resolve, { once: true });
+            setTimeout(resolve, 8000);
+          });
+        })
+    )
+  );
   const imageIssues = await page.evaluate(() => {
     const issues: string[] = [];
     const images = Array.from(document.querySelectorAll('img'));
