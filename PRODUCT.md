@@ -38,7 +38,7 @@ Avaliação por decisores B2B e gestores públicos tanto em celulares quanto em 
 
 ## Evidence on Hand
 
-- Logotipo oficial (`public/images/logo-cpuhouse.jpg`), retratos reais da equipe (`team-cristiano-furtado.jpg`, `team-davi-furtado.jpg`, `team-moises-dantas.jpg`), fotografias documentais de infraestrutura (`hero-rack-engenharia.webp`, `preventiva-diagnostico.webp`, `servicos-datacenter.webp`, `sol-firewall-fibra.webp`, `sol-backup-vault.webp`) e diagrama oficial de módulos do e-Cidade (`sol-ecidade-modulos.webp`).
+- Logotipo oficial (`public/images/logo-cpuhouse.jpg`), retratos reais da equipe (`team-cristiano-furtado.jpg`, `team-davi-furtado.jpg`, `team-moises-dantas.jpg`), fotografias documentais de infraestrutura (`hero-tecnico-rack.webp`, `hero-fibra-switch.webp`, `hero-storage-backup.webp` (Unsplash), `preventiva-diagnostico.webp`, `servicos-datacenter.webp`, `sol-firewall-fibra.webp`, `sol-backup-vault.webp`) e diagrama oficial de módulos do e-Cidade (`sol-ecidade-modulos.webp`).
 - Histórico real (2007 varejo → 2014 consultoria/suporte → 2018 SaaS em nuvem → Hoje), participação ativa na comunidade de software livre (ASL, Open Invention Network, Fedora Brasil, Fedora Educacional, Ekaaty Linux, Sacix, Suporte Linux) e projetos sociais (Crianças Hackers com matérias no G1 e Rede Bahia, Casa Brasil, Texto Livre FALE/UFMG, Clube da Leitura).
 - Ausências que jamais devem ser inventadas: depoimentos fictícios, logotipos de clientes não autorizados, números de SLA não contratados ou preços fixos (planos são sempre *Sob consulta*).
 

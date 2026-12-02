@@ -242,3 +242,27 @@
 @media (prefers-reduced-motion: reduce) {
   .iso-assemble, .iso-float, .iso-led, .iso-packet { animation: none !important; }
 }
+
+/* Hero slideshow: 3 slides × 6s, crossfade + slow push-in. Delays set inline per slide. */
+@keyframes hero-slide {
+  0% { opacity: 0; transform: scale(1.08); }
+  7% { opacity: 1; }
+  33% { opacity: 1; }
+  40% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+.hero-slide { animation: hero-slide 18s linear infinite both; will-change: opacity, transform; }
+
+/* Reduced motion: keep the slideshow (plain opacity fade is not a vestibular trigger) but drop the zoom */
+@keyframes hero-slide-fade {
+  0% { opacity: 0; }
+  7%, 33% { opacity: 1; }
+  40%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide {
+    animation-name: hero-slide-fade !important;
+    animation-duration: 18s !important;
+    animation-iteration-count: infinite !important;
+  }
+}

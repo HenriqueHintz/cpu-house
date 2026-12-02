@@ -1,25 +1,58 @@
 import Image from 'next/image';
 
+const SLIDES = [
+  // Photos: Unsplash License (ThisisEngineering, Kirill Sh, Unsplash contributor VHmBX7FnXw0)
+  {
+    src: '/images/hero-tecnico-rack.webp',
+    alt: 'Técnico de infraestrutura conectando cabos de fibra em um rack de servidores',
+  },
+  {
+    src: '/images/hero-fibra-switch.webp',
+    alt: 'Cabos de fibra óptica identificados e conectados a switches em rack',
+  },
+  {
+    src: '/images/hero-storage-backup.webp',
+    alt: 'Servidor de armazenamento com discos e LEDs de atividade para backup',
+  },
+];
+const SLIDE_SECONDS = 6;
+
 export function HeroSceneStage() {
   return (
     <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-      {/* Full-bleed documentary background photograph */}
-      <Image
-        src="/images/hero-rack-engenharia.webp"
-        alt="Rack corporativo aberto com servidores GNU/Linux, cabeamento azul estruturado e notebook conectado em ambiente técnico"
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-[72%_center] lg:object-right"
-      />
+      {/* Crossfading documentary photographs (CSS-only, see .hero-slide in globals.css) */}
+      <div className="absolute inset-0">
+        {SLIDES.map((slide, i) => (
+          <div
+            key={slide.src}
+            className="hero-slide absolute inset-0"
+            // negative offset so slide 1 is already fully visible on first paint
+            style={{ animationDelay: `${i * SLIDE_SECONDS - 1.2}s` }}
+          >
+            <Image
+              src={slide.src}
+              alt={i === 0 ? slide.alt : ''}
+              fill
+              priority={i === 0}
+              sizes="100vw"
+              className="object-cover object-[72%_center] lg:object-right"
+            />
+          </div>
+        ))}
+      </div>
 
-      {/* Unified decorative overlay: directional daylight veil + subtle 3D vector hairline */}
+      {/* Unified decorative overlay: eased daylight veil + subtle 3D vector hairline */}
       <div
         aria-hidden="true"
         className="absolute inset-0"
         style={{ perspective: '1200px' }}
       >
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.96)_0%,rgba(255,255,255,0.92)_56%,rgba(248,250,252,0.58)_100%)] lg:bg-[linear-gradient(90deg,rgba(255,255,255,0.98)_0%,rgba(255,255,255,0.95)_38%,rgba(248,250,252,0.72)_56%,rgba(248,250,252,0.14)_82%,rgba(15,23,42,0.04)_100%)]" />
+        {/* Mobile: text over image needs a near-solid veil, easing out toward the bottom */}
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.97)_0%,rgba(255,255,255,0.93)_45%,rgba(255,255,255,0.80)_70%,rgba(255,255,255,0.55)_100%)] lg:hidden" />
+        {/* Desktop: eased multi-stop fade (avoids the hard band); copy zone stays clean, photo stays vivid on the right */}
+        <div className="absolute inset-0 hidden lg:block bg-[linear-gradient(90deg,#ffffff_0%,#ffffff_30%,rgba(255,255,255,0.97)_36%,rgba(255,255,255,0.90)_42%,rgba(255,255,255,0.76)_48%,rgba(255,255,255,0.56)_54%,rgba(255,255,255,0.36)_60%,rgba(255,255,255,0.18)_67%,rgba(255,255,255,0.06)_75%,rgba(255,255,255,0)_84%)]" />
+        {/* Soft brand tint so the photos share one color temperature */}
+        <div className="absolute inset-0 hidden lg:block bg-[radial-gradient(120%_90%_at_100%_50%,rgba(11,79,108,0)_40%,rgba(11,79,108,0.12)_100%)]" />
 
         <div
           className="relative h-full w-full"
