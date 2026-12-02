@@ -1,10 +1,10 @@
 import Image from 'next/image';
 
 const SLIDES = [
-  // Photos: Unsplash License (ThisisEngineering, Kirill Sh, Unsplash contributor VHmBX7FnXw0)
+  // Photos: Unsplash License (unsplash.com/photos/A-b2nPSSK6E, eVWWr6nmDf8, VHmBX7FnXw0)
   {
-    src: '/images/hero-tecnico-rack.webp',
-    alt: 'Técnico de infraestrutura conectando cabos de fibra em um rack de servidores',
+    src: '/images/hero-tecnico-diagnostico.webp',
+    alt: 'Técnico inspecionando racks de servidores com uma ferramenta de diagnóstico portátil',
   },
   {
     src: '/images/hero-fibra-switch.webp',
