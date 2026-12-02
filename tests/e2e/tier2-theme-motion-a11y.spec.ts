@@ -96,17 +96,19 @@ test.describe('Tier 2 — Feature 1 & 3: Light-Only Theme, Typography, Contrast 
 
     const light = await page.evaluate(() => {
       const bg = getComputedStyle(document.body).backgroundColor;
-      const h1 = document.querySelector('h1');
-      const subtitle = h1?.parentElement?.querySelector('p');
+      // Hero is a dark band; muted copy is checked on the first light section instead.
+      const section = document.querySelector('#servicos');
+      const subtitle = section?.querySelector('h2')?.parentElement?.querySelector('p');
       return {
         bg,
         bodyFg: getComputedStyle(document.body).color,
+        sectionBg: section ? getComputedStyle(section).backgroundColor : bg,
         subtitleFg: subtitle ? getComputedStyle(subtitle).color : getComputedStyle(document.body).color,
       };
     });
 
     expect(getContrastRatio(light.bodyFg, light.bg)).toBeGreaterThanOrEqual(4.5);
-    expect(getContrastRatio(light.subtitleFg, light.bg)).toBeGreaterThanOrEqual(4.5);
+    expect(getContrastRatio(light.subtitleFg, light.sectionBg)).toBeGreaterThanOrEqual(4.5);
   });
 
   test('T2-F03-06: mobile 375x812 drawer opens, exposes nav links + Agendar consultoria CTA, closes on Escape & link click', async ({

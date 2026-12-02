@@ -42,46 +42,30 @@ export default function HomePage() {
             </ButtonLink>
           </div>
 
-          <div className="card-surface overflow-hidden rounded-2xl border border-border bg-surface sm:grid sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((s, idx) => {
-              const borderClasses = [
-                'border-b border-border',
-                idx === SERVICES.length - 1 ? 'border-b-0' : '',
-                idx >= 4 ? 'sm:border-b-0' : '',
-                idx >= 3 ? 'lg:border-b-0' : 'lg:border-b',
-                idx % 2 === 0 ? 'sm:border-r lg:border-r-0' : '',
-                idx % 3 !== 2 ? 'lg:border-r lg:border-border' : '',
-              ]
-                .filter(Boolean)
-                .join(' ');
-
-              return (
-                <Link
-                  key={s.id}
-                  href={s.href}
-                  className={`group flex flex-col justify-between p-5 transition-colors duration-150 hover:bg-surface-tint/55 2xl:p-6 ${borderClasses}`}
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <span className="inline-flex h-9 w-9 2xl:h-10 2xl:w-10 shrink-0 items-center justify-center rounded-lg border border-brand/15 bg-surface-tint text-brand-ink transition-colors duration-150 group-hover:bg-brand group-hover:text-brand-foreground">
-                        <s.icon className="h-4 w-4 2xl:h-5 2xl:w-5" strokeWidth={1.6} aria-hidden="true" />
-                      </span>
-                      <h3 className="text-base 2xl:text-lg font-bold text-foreground">
-                        {s.title}
-                      </h3>
-                    </div>
-                    <ArrowRight
-                      className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-150 group-hover:translate-x-1 group-hover:text-brand-ink"
-                      strokeWidth={1.6}
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <p className="mt-2.5 text-sm 2xl:text-[15px] leading-snug text-muted-foreground">
-                    {s.short}
-                  </p>
-                </Link>
-              );
-            })}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:gap-5">
+            {SERVICES.map((s) => (
+              <Link
+                key={s.id}
+                href={s.href}
+                className="group card-surface flex flex-col rounded-2xl border border-border bg-surface p-6 transition-all duration-200 hover:-translate-y-1 hover:border-[#1350B8]/30 hover:shadow-[0_18px_40px_-24px_rgba(19,80,184,0.45)] 2xl:p-7"
+              >
+                <span className="inline-flex h-11 w-11 2xl:h-12 2xl:w-12 items-center justify-center rounded-xl bg-[#1350B8]/10 text-[#1350B8] transition-colors duration-200 group-hover:bg-[#1350B8] group-hover:text-white">
+                  <s.icon className="h-5 w-5 2xl:h-6 2xl:w-6" strokeWidth={1.7} aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 text-lg 2xl:text-xl font-bold text-foreground">{s.title}</h3>
+                <p className="mt-1.5 flex-1 text-sm 2xl:text-[15px] leading-relaxed text-muted-foreground">
+                  {s.short}
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1350B8]">
+                  Saiba mais
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1"
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
+                </span>
+              </Link>
+            ))}
           </div>
 
           {/* Faixa compacta: Preventiva Corporativa */}

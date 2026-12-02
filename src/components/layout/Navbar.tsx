@@ -58,7 +58,7 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 h-[var(--nav-h)] border-b border-border bg-white/92 backdrop-blur-md transition-shadow duration-200 ${
+      className={`fixed inset-x-0 top-0 z-50 h-[var(--nav-h)] border-b border-white/10 bg-[#061A2E]/95 backdrop-blur-md transition-shadow duration-200 ${
         scrolled ? 'shadow-xs' : ''
       }`}
     >
@@ -66,9 +66,9 @@ export function Navbar() {
         <Link
           href="/"
           onClick={closeDrawer}
-          className="flex items-center gap-3 rounded-lg py-1 pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="flex items-center gap-3 rounded-lg py-1 pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
-          <span className="flex h-10 w-10 2xl:h-11 2xl:w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-white shadow-xs">
+          <span className="flex h-10 w-10 2xl:h-11 2xl:w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/20 bg-white shadow-xs">
             <Image
               src={COMPANY.logo.src}
               alt={COMPANY.logo.alt}
@@ -79,10 +79,10 @@ export function Navbar() {
             />
           </span>
           <span className="flex flex-col leading-tight">
-            <span className="text-base 2xl:text-[17px] font-bold tracking-tight text-foreground">
+            <span className="text-base 2xl:text-[17px] font-bold tracking-tight text-white">
               {COMPANY.name}
             </span>
-            <span className="hidden text-[11px] 2xl:text-xs font-medium text-muted-foreground lg:block">
+            <span className="hidden text-[11px] 2xl:text-xs font-medium text-white/60 lg:block">
               Consultoria em TI · Desde 2007
             </span>
           </span>
@@ -101,8 +101,8 @@ export function Navbar() {
                 aria-current={isActive ? 'page' : undefined}
                 className={`inline-flex min-h-[42px] items-center rounded-lg px-3.5 2xl:px-4 py-2 text-sm lg:text-[15px] 2xl:text-base font-medium transition-colors duration-150 ${
                   isActive
-                    ? 'bg-brand/10 text-brand-ink font-semibold'
-                    : 'text-muted-foreground hover:bg-muted/70 hover:text-foreground'
+                    ? 'bg-white/10 text-white font-semibold'
+                    : 'text-white/75 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 {item.label}
@@ -116,7 +116,7 @@ export function Navbar() {
             href={COMPANY.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 2xl:h-12 cursor-pointer items-center gap-2 rounded-xl bg-brand px-4.5 2xl:px-5 text-sm 2xl:text-[15px] font-semibold text-brand-foreground transition-colors duration-150 hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="inline-flex h-11 2xl:h-12 cursor-pointer items-center gap-2 rounded-xl border border-white/40 px-4.5 2xl:px-5 text-sm 2xl:text-[15px] font-semibold text-white transition-colors duration-150 hover:border-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             Agendar consultoria
             <ExternalLink className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
@@ -131,7 +131,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-surface text-foreground transition-colors duration-150 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/20 bg-white/5 text-white transition-colors duration-150 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
