@@ -1,7 +1,7 @@
 import { COMPANY, OFFICES, SOCIAL_LINKS } from '@/lib/data/company';
 import { absoluteUrl, getSiteUrl } from '@/lib/site-config';
 
-export function JsonLd() {
+export function JsonLd({ nonce }: { nonce?: string }) {
   const siteUrl = getSiteUrl();
   const orgId = absoluteUrl('/#organization');
   const logoUrl = absoluteUrl(COMPANY.logo.src);
@@ -56,6 +56,7 @@ export function JsonLd() {
   return (
     <script
       type="application/ld+json"
+      nonce={nonce}
       dangerouslySetInnerHTML={{ __html: safeJson }}
     />
   );

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import { Inter, JetBrains_Mono, Manrope } from 'next/font/google';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
@@ -25,6 +26,7 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-jetbrains-mono',
+  preload: false, // only used for small eyebrow labels; keeps bandwidth for the LCP heading font
 });
 
 const siteUrl = getSiteUrl();
@@ -63,11 +65,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Reading the request nonce opts every page into dynamic rendering, required for the strict CSP in src/proxy.ts
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
+
   return (
     <html
       lang="pt-BR"
@@ -80,7 +85,7 @@ export default function RootLayout({
         >
           Pular para o conteúdo principal
         </a>
-        <JsonLd />
+        <JsonLd nonce={nonce} />
         <MotionLenisProvider>
           <Navbar />
           <main id="main-content" className="min-h-[calc(100vh-var(--nav-h))] pt-[var(--nav-h)]">
