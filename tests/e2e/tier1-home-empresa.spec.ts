@@ -271,6 +271,14 @@ test.describe('Tier 1 — Feature 5: Hero 3D Isometric Vector Scene & SVGs', () 
       expect(box!.width).toBeGreaterThan(120);
       expect(box!.height).toBeGreaterThan(80);
     }
+
+    const ecidadeImg = solSection.locator('[role="tabpanel"] img').nth(2);
+    const ecidadeProps = await ecidadeImg.evaluate((img: HTMLImageElement) => ({
+      src: img.currentSrc || img.src,
+      fit: getComputedStyle(img).objectFit,
+    }));
+    expect(ecidadeProps.src).toContain('sol-ecidade-modulos');
+    expect(ecidadeProps.fit).toBe('contain');
   });
 
   test('T1-F05-05: Proxy page renders vector flow diagram with 3 architecture stages', async ({
@@ -303,11 +311,11 @@ test.describe('Tier 1 — Feature 6: Home Page (/)', () => {
 
     await expect(page.getByText(/CONSULTORIA E SOLUÇÕES EM TI\s*·\s*DESDE 2007/i).first()).toBeVisible();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'Infraestrutura de TI blindada para sua empresa nunca parar.'
+      'Cuidamos da sua rede para sua empresa trabalhar em paz.'
     );
     await expect(
       page.getByText(
-        'Servidores, segurança de rede, backup em nuvem (LGPD) e suporte pró-ativo com tecnologias open source consagradas — menos paradas, custo previsível e equipe 100% produtiva.'
+        'Servidores Linux, segurança, backup adequado à LGPD e manutenção preventiva desde 2007.'
       )
     ).toBeVisible();
 

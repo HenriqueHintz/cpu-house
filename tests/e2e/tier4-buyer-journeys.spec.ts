@@ -17,7 +17,7 @@ test.describe('Tier 4 — Real-World Corporate Buyer Journeys', () => {
     await page.goto('/');
 
     await expect(page.getByRole('heading', { level: 1 })).toContainText(
-      'Infraestrutura de TI blindada para sua empresa nunca parar.'
+      'Cuidamos da sua rede para sua empresa trabalhar em paz.'
     );
 
     await page.locator('a[href="/servicos/preventivas"]').first().click();
@@ -154,7 +154,7 @@ test.describe('Tier 4 — Real-World Corporate Buyer Journeys', () => {
     await page.getByRole('banner').getByRole('link', { name: /^Contato$/i }).click();
     await page.waitForURL('**/contato');
     await expect(page.locator('main')).toContainText(EXPECTED_OFFICES.ba.street);
-    await expect(page.locator('main')).toContainText(EXPECTED_OFFICES.mg.street);
+    await expect(page.locator('main')).not.toContainText('Sete Lagoas');
     await expect(page.locator('form:has(input[type="password"])')).toHaveCount(0);
 
     collector.assertZeroErrors();

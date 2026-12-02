@@ -1,10 +1,11 @@
 @import "tailwindcss";
 
 :root {
+  --nav-h: 72px;
   --background: #F8FAFC;
   --background-alt: #F1F5F9;
   --petroleum: #0B4F6C;
-  --petroleum-deep: #092C3E;
+  --petroleum-deep: #072A3B;
   --surface: #FFFFFF;
   --surface-elevated: #FFFFFF;
   --surface-tint: #EFF6FA;
@@ -19,13 +20,19 @@
   --secondary: #F1F5F9;
   --secondary-foreground: #0F172A;
   --accent: #0EA5E9;
-  --accent-foreground: #0B1120;
+  --accent-foreground: #072A3B;
   --destructive: #DC2626;
   --destructive-foreground: #FFFFFF;
   --border: #E2E8F0;
   --border-strong: #CBD5E1;
   --ring: #0B4F6C;
   color-scheme: light;
+}
+
+@media (min-width: 1536px) {
+  :root {
+    --nav-h: 82px;
+  }
 }
 
 @theme inline {
@@ -61,14 +68,15 @@
 
 @layer base {
   html {
-    scroll-padding-top: 72px;
+    scroll-padding-top: var(--nav-h);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scrollbar-color: #CBD5E1 #F8FAFC;
+    scrollbar-color: #94A3B8 #F8FAFC;
+    caret-color: var(--brand);
   }
 
   ::selection {
-    background-color: rgba(11, 79, 108, 0.16);
+    background-color: rgba(11, 79, 108, 0.18);
     color: #0F172A;
   }
 
@@ -76,12 +84,32 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
     overflow-x: clip;
   }
 
-  h1, h2, h3 {
+  @media (min-width: 1536px) {
+    body {
+      font-size: 17px;
+    }
+  }
+
+  @media (min-width: 1920px) {
+    body {
+      font-size: 18px;
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
     font-family: var(--font-display);
     text-wrap: balance;
+  }
+
+  a {
+    text-underline-offset: 4px;
   }
 
   :where(a, button, summary, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
@@ -96,35 +124,81 @@
   }
 }
 
-.bg-tech-dots {
-  background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
+/* Fluid container scaled for laptop, Full HD widescreen, and QHD/Ultrawide monitors */
+.site-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
 }
 
-.card-interactive {
-  position: relative;
-  overflow: hidden;
+@media (min-width: 640px) {
+  .site-container {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-container {
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .site-container {
+    max-width: 1420px;
+    padding-inline: 3rem;
+  }
+}
+
+@media (min-width: 1800px) {
+  .site-container {
+    max-width: min(92vw, 1740px);
+    padding-inline: 3.5rem;
+  }
+}
+
+@media (min-width: 2200px) {
+  .site-container {
+    max-width: min(92vw, 1880px);
+    padding-inline: 4rem;
+  }
+}
+
+/* Fluid typographic scale */
+.heading-hero {
+  font-size: clamp(2.15rem, 1.3rem + 2.4vw, 4.25rem);
+  line-height: 1.07;
+  letter-spacing: -0.032em;
+}
+
+.heading-page {
+  font-size: clamp(2rem, 1.35rem + 1.85vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+}
+
+.heading-section {
+  font-size: clamp(1.75rem, 1.2rem + 1.4vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.heading-sub {
+  font-size: clamp(1.25rem, 1.02rem + 0.6vw, 1.75rem);
+  line-height: 1.25;
+  letter-spacing: -0.018em;
+}
+
+.text-lead {
+  font-size: clamp(1.0625rem, 0.96rem + 0.34vw, 1.3125rem);
+  line-height: 1.62;
+}
+
+.card-surface {
   box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 10px 24px -16px rgba(15, 23, 42, 0.12);
-}
-
-.card-interactive::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 220ms ease-out;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 0%),
-    rgba(14, 165, 233, 0.08),
-    transparent 65%
-  );
-}
-
-.card-interactive:hover::before {
-  opacity: 1;
+    0 1px 2px rgba(15, 23, 42, 0.03),
+    0 12px 28px -20px rgba(15, 23, 42, 0.12);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -141,7 +215,7 @@
   }
 }
 
-/* Isometric scene tokens */
+/* Vector & telemetry motion tokens */
 :root {
   --iso-top: #BAE6FD;
   --iso-left: #3888AA;
@@ -155,15 +229,15 @@
 .iso-right { fill: var(--iso-right); }
 .iso-grid { fill: none; stroke: var(--iso-left); stroke-width: 1; opacity: 0.35; }
 
-@keyframes iso-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-@keyframes iso-assemble { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-@keyframes iso-led { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+@keyframes iso-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes iso-assemble { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes iso-led { 0%, 100% { opacity: 1; } 50% { opacity: 0.28; } }
 @keyframes iso-packet { to { stroke-dashoffset: -60; } }
 
-.iso-assemble { animation: iso-assemble 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d, 0s); }
-.iso-float { animation: iso-float var(--t, 5s) ease-in-out infinite; animation-delay: var(--fd, 0s); }
-.iso-led { animation: iso-led 2.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
-.iso-packet { stroke-dasharray: 6 54; animation: iso-packet 2.4s linear infinite; }
+.iso-assemble { animation: iso-assemble 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0s); }
+.iso-float { animation: iso-float var(--t, 5.5s) ease-in-out infinite; animation-delay: var(--fd, 0s); }
+.iso-led { animation: iso-led 2.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.iso-packet { stroke-dasharray: 6 54; animation: iso-packet 2.8s linear infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   .iso-assemble, .iso-float, .iso-led, .iso-packet { animation: none !important; }

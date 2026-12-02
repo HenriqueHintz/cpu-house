@@ -58,32 +58,37 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 h-[72px] border-b border-border bg-white/90 backdrop-blur-md transition-shadow duration-200 ${
+      className={`fixed inset-x-0 top-0 z-50 h-[var(--nav-h)] border-b border-border bg-white/92 backdrop-blur-md transition-shadow duration-200 ${
         scrolled ? 'shadow-xs' : ''
       }`}
     >
-      <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="site-container flex h-full items-center justify-between gap-4">
         <Link
           href="/"
           onClick={closeDrawer}
           className="flex items-center gap-3 rounded-lg py-1 pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-white shadow-xs">
+          <span className="flex h-10 w-10 2xl:h-11 2xl:w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-white shadow-xs">
             <Image
               src={COMPANY.logo.src}
               alt={COMPANY.logo.alt}
-              width={40}
-              height={40}
+              width={44}
+              height={44}
               priority
               className="h-full w-full scale-[1.06] object-cover"
             />
           </span>
-          <span className="text-base font-semibold tracking-tight text-foreground">
-            {COMPANY.name}
+          <span className="flex flex-col leading-tight">
+            <span className="text-base 2xl:text-[17px] font-bold tracking-tight text-foreground">
+              {COMPANY.name}
+            </span>
+            <span className="hidden text-[11px] 2xl:text-xs font-medium text-muted-foreground lg:block">
+              Consultoria em TI · Desde 2007
+            </span>
           </span>
         </Link>
 
-        <nav aria-label="Navegação principal" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Navegação principal" className="hidden items-center gap-1 2xl:gap-2 md:flex">
           {NAV_ITEMS.map((item) => {
             const isActive =
               pathname === item.href ||
@@ -94,10 +99,10 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? 'page' : undefined}
-                className={`inline-flex min-h-[40px] items-center rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-150 ${
+                className={`inline-flex min-h-[42px] items-center rounded-lg px-3.5 2xl:px-4 py-2 text-sm lg:text-[15px] 2xl:text-base font-medium transition-colors duration-150 ${
                   isActive
-                    ? 'bg-brand/10 text-brand-ink'
-                    : 'text-muted-foreground hover:bg-surface hover:text-foreground'
+                    ? 'bg-brand/10 text-brand-ink font-semibold'
+                    : 'text-muted-foreground hover:bg-muted/70 hover:text-foreground'
                 }`}
               >
                 {item.label}
@@ -106,15 +111,15 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-2.5 md:flex">
+        <div className="hidden items-center gap-3 md:flex">
           <a
             href={COMPANY.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg bg-brand px-4 text-sm font-medium text-brand-foreground transition-colors duration-150 hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="inline-flex h-11 2xl:h-12 cursor-pointer items-center gap-2 rounded-xl bg-brand px-4.5 2xl:px-5 text-sm 2xl:text-[15px] font-semibold text-brand-foreground transition-colors duration-150 hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             Agendar consultoria
-            <ExternalLink className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+            <ExternalLink className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
           </a>
         </div>
 
@@ -138,11 +143,11 @@ export function Navbar() {
       </div>
 
       {mobileOpen ? (
-        <div className="fixed inset-0 top-[72px] z-40 md:hidden">
+        <div className="fixed inset-0 top-[var(--nav-h)] z-40 md:hidden">
           <div
             aria-hidden="true"
             onClick={closeDrawer}
-            className="fixed inset-0 top-[72px] bg-foreground/20 backdrop-blur-xs"
+            className="fixed inset-0 top-[var(--nav-h)] bg-foreground/20 backdrop-blur-xs"
           />
           <nav
             id="mobile-nav-drawer"
@@ -182,7 +187,7 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={closeDrawer}
-                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-medium text-brand-foreground transition-colors hover:bg-brand-hover"
+                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-brand-foreground transition-colors hover:bg-brand-hover"
               >
                 Agendar consultoria
                 <ExternalLink className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />

@@ -413,9 +413,8 @@ test.describe('Tier 1 — Feature 12: Supporting Zero-404 Routes', () => {
     await expect(main).toContainText(EXPECTED_OFFICES.ba.phonePrimary);
     await expect(main).toContainText(EXPECTED_OFFICES.ba.phoneSecondary);
 
-    await expect(main).toContainText(EXPECTED_OFFICES.mg.street);
-    await expect(main).toContainText(EXPECTED_OFFICES.mg.cep);
-    await expect(main).toContainText(EXPECTED_OFFICES.mg.phonePrimary);
+    await expect(main).not.toContainText('Sete Lagoas');
+    await expect(main).not.toContainText('35700-403');
 
     await expect(main.locator(`a[href*="${WHATSAPP_PHONE}"]`).first()).toBeVisible();
     await expect(page.locator('form:has(input[type="password"])')).toHaveCount(0);

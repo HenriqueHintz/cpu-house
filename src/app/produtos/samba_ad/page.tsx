@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { PricingTable } from '@/components/ui/PricingTable';
-import { Reveal } from '@/components/ui/Reveal';
 import { ButtonLink, CtaBlock, PageHero, Section } from '@/components/ui/primitives';
 import { WHATSAPP } from '@/lib/data/content';
 import { SAMBA_AD_ROWS } from '@/lib/data/plans';
@@ -8,7 +7,7 @@ import { SAMBA_AD_ROWS } from '@/lib/data/plans';
 export const metadata: Metadata = {
   title: 'Samba4 AD Small Business',
   description:
-    'Gerência completa de usuários e serviços de rede com Samba4 Active Directory, sem custo de licenças. Compare os planos Starter, Standard e Advanced.',
+    'Gerência completa de usuários, senhas e pastas de rede com Samba4 Active Directory, sem custo de licenças por estação.',
   alternates: { canonical: '/produtos/samba_ad' },
 };
 
@@ -29,44 +28,47 @@ export default function SambaAdPage() {
   return (
     <>
       <PageHero
-        eyebrow="Produtos · Samba4 AD"
         title="Samba4 AD Small Business"
-        subtitle="Gerência completa de usuários e serviços de rede, sem custo de licenças."
+        subtitle="Solução completa para a gerência de usuários e serviços de rede, sem custo de licenças por máquina."
       >
         <ButtonLink href={WHATSAPP} external>
           Agendar consultoria
         </ButtonLink>
       </PageHero>
 
-      <Section eyebrow="O primeiro servidor" title="Quando a sua empresa precisa de um servidor de diretório">
-        <Reveal className="max-w-3xl space-y-5 text-lg leading-relaxed text-muted-foreground">
+      <Section title="Quando chega a hora de instalar o primeiro servidor da empresa">
+        <div className="max-w-[68ch] space-y-5 text-lead text-muted-foreground">
           <p>
-            Quando a empresa cresce, chega o momento de instalar o primeiro servidor. Um servidor de
-            diretório centraliza usuários, computadores e permissões em um só lugar.
+            À medida que a equipe cresce, pastas espalhadas em vários computadores e senhas
+            anotadas em papel viram risco diário. Instalar o primeiro servidor de diretório coloca
+            usuários, computadores, grupos e permissões sob controle centralizado, com total
+            compatibilidade com protocolos Active Directory (AD) e LDAP.
           </p>
           <p>
-            Na prática: uma única senha para acessar todos os recursos da rede, ou seja, autenticação
-            única — Single Sign-On (SSO).
+            Na rotina de quem trabalha, fica mais simples: apenas uma senha para acessar pastas,
+            sistemas e serviços autorizados na rede — autenticação única via Single Sign-On (SSO).
           </p>
-        </Reveal>
+        </div>
       </Section>
 
-      <Section tone="alt" eyebrow="Planos" title="Compare os planos" intro="Valores sob consulta.">
-        <Reveal>
-          <PricingTable
-            caption="Comparativo de recursos dos planos Starter, Standard e Advanced do Samba4 AD"
-            columns={COLUMNS}
-            categories={CATEGORIES}
-          />
-          <p className="mt-4 font-mono text-xs text-muted-foreground">
-            *** A administração avançada através das ferramentas RSAT requer licença do Windows na estação administradora.
-          </p>
-        </Reveal>
+      <Section
+        tone="alt"
+        title="Compare os planos"
+        intro="Valores sob consulta de acordo com a estrutura física ou virtual do ambiente."
+      >
+        <PricingTable
+          caption="Comparativo de recursos dos planos Starter, Standard e Advanced do Samba4 AD"
+          columns={COLUMNS}
+          categories={CATEGORIES}
+        />
+        <p className="mt-4 font-mono text-xs 2xl:text-[13px] text-muted-foreground">
+          *** A administração avançada através das ferramentas RSAT requer licença do Windows na estação administradora.
+        </p>
       </Section>
 
       <CtaBlock
-        title="Fale com nossos consultores."
-        text="Analisamos seu ambiente e apresentamos a proposta com o melhor custo-benefício para sua TI."
+        title="Quer centralizar senhas e arquivos sem pagar licenças CAL?"
+        text="Fale com nosso time técnico pelo WhatsApp para avaliarmos sua rede atual e planejarmos a implantação do Samba4 AD."
         href={WHATSAPP}
       />
     </>

@@ -1,44 +1,53 @@
 import type { Metadata } from 'next';
 import { FaqAccordion } from '@/components/faq/FaqAccordion';
-import { PageHero, Section } from '@/components/ui/primitives';
+import { CtaBlock, PageHero, Section } from '@/components/ui/primitives';
+import { WHATSAPP } from '@/lib/data/content';
 
 export const metadata: Metadata = {
   title: 'Perguntas frequentes',
   description:
-    'Respostas rápidas sobre preventivas corporativas, backup, Área do Cliente e atendimento da CPU House.',
+    'Respostas diretas sobre preventivas corporativas, backup em nuvem LGPD, tecnologias open source, Área do Cliente e atendimento da CPU House.',
   alternates: { canonical: '/faq' },
 };
 
 const FAQ = [
   {
-    q: 'O que é a Preventiva Corporativa?',
-    a: 'Também conhecida como suporte pró-ativo, é um serviço em que as falhas são previstas e corrigidas antes que se manifestem e causem perda de dados e prejuízos. Nossos técnicos levantam os dados do seu parque computacional e os comparam com uma base de fatores de risco.',
+    q: 'Como funciona a Preventiva Corporativa na prática?',
+    a: 'Em vez de esperar um servidor ou computador parar no meio do dia, agendamos ciclos regulares de revisão. Nossa equipe levanta o estado físico das máquinas, licenças, atualizações e rotinas de backup em um inventário online, corrigindo sinais de desgaste antes que virem perda de dados.',
   },
   {
-    q: 'Como acesso o inventário e abro chamados?',
-    a: 'Pela Área do Cliente, em suporte.cpuhouse.com.br. Lá você também acompanha as preventivas agendadas e avalia cada atendimento.',
+    q: 'Onde abro chamados e consulto o inventário da minha empresa?',
+    a: 'Diretamente na Área do Cliente externa, em suporte.cpuhouse.com.br. Por lá você acompanha chamados abertos, confere relatórios das preventivas agendadas e avalia cada atendimento realizado.',
   },
   {
-    q: 'O backup em nuvem está de acordo com a LGPD?',
-    a: 'Sim. O backup em nuvem da CPU House usa criptografia e é prestado de acordo com a legislação da LGPD.',
+    q: 'O backup em nuvem atende às exigências da LGPD?',
+    a: 'Sim. Os arquivos são criptografados antes da transmissão e mantidos com políticas claras de retenção, controle de acesso e rastreabilidade alinhadas à Lei Geral de Proteção de Dados (LGPD).',
   },
   {
-    q: 'Quais tecnologias vocês usam?',
-    a: 'Tecnologias open source consagradas, como Squid, SquidGuard, DansGuardian e Samba4.',
+    q: 'Por que vocês priorizam tecnologias open source?',
+    a: 'Porque ferramentas consagradas como GNU/Linux, Samba4 AD, Squid, SquidGuard, DansGuardian e o software público e-Cidade entregam estabilidade de nível corporativo sem cobrar taxas por usuário em dólar e sem prender sua empresa a um único fabricante.',
   },
   {
-    q: 'Onde a CPU House atende?',
-    a: 'Nossa sede fica em Lauro de Freitas (BA), com atendimento presencial na região e suporte remoto para todo o Brasil.',
+    q: 'Vocês atendem fora de Lauro de Freitas?',
+    a: 'Sim. Nossa sede fica em Lauro de Freitas (BA), com atuação presencial em toda a região metropolitana e sustentação remota completa para empresas e órgãos públicos em qualquer estado do Brasil.',
   },
 ];
 
 export default function FaqPage() {
   return (
     <>
-      <PageHero eyebrow="FAQ" title="Perguntas frequentes" />
-      <Section>
+      <PageHero
+        title="Perguntas frequentes"
+        subtitle="Dúvidas comuns de quem está avaliando organizar servidores, segurança de rede ou suporte preventivo conosco."
+      />
+      <Section title="Respostas diretas sobre nossa operação">
         <FaqAccordion items={FAQ} />
       </Section>
+      <CtaBlock
+        title="Ficou alguma dúvida específica do seu ambiente?"
+        text="Mande uma mensagem no WhatsApp e conversamos diretamente sobre o seu caso."
+        href={WHATSAPP}
+      />
     </>
   );
 }

@@ -155,10 +155,11 @@ test.describe('Tier 2 — Feature 8: Preventivas Boundaries (/servicos/preventiv
     await page.goto('/servicos/preventivas');
     const main = page.locator('main');
 
-    await expect(main).toContainText('previstas');
-    await expect(main).toContainText('todos os atendimentos');
-    await expect(main).not.toContainText("Área do Cliente'");
-    await expect(main).not.toContainText('todos os atendimento ');
+    const rawMain = await main.innerText();
+    expect(rawMain).toContain('previstas');
+    expect(rawMain).toContain('todos os atendimentos');
+    expect(rawMain).not.toContain("Área do Cliente'");
+    expect(rawMain).not.toContain('todos os atendimento ');
   });
 
   test('T2-F08-04: Preventivas links and consultation CTA contain zero dead # targets', async ({

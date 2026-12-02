@@ -2,9 +2,8 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
-import { Cloud, Landmark, ShieldCheck } from 'lucide-react';
-import { WordReveal } from '@/components/ui/WordReveal';
-import { ButtonLink, Chip, Eyebrow } from '@/components/ui/primitives';
+import { CheckCircle2, Cloud, Landmark, ShieldCheck } from 'lucide-react';
+import { ButtonLink, Chip } from '@/components/ui/primitives';
 import { SOLUTIONS } from '@/lib/data/content';
 
 const TAB_ICONS = {
@@ -18,33 +17,23 @@ export function SolutionsShowcase() {
   const current = SOLUTIONS[activeIdx] ?? SOLUTIONS[0];
 
   return (
-    <section
-      id="solucoes"
-      className="relative overflow-hidden bg-petroleum py-16 md:py-22"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-40"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 85% 10%, rgba(14,165,233,0.22), transparent 55%), linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)',
-          backgroundSize: '100% 100%, 40px 40px, 40px 40px',
-        }}
-      />
-      <div className="relative mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 max-w-3xl md:mb-10">
-          <p className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.08em] text-[#7DD3FC]">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
-            Nossas soluções
-          </p>
-          <WordReveal
-            as="h2"
-            text="Soluções seguras e modernas, baseadas em tecnologias open source consagradas"
-            className="mt-3 text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl"
-          />
+    <section id="solucoes" className="bg-[#082F44] py-10 text-white md:py-14 2xl:py-16">
+      <div className="site-container">
+        <div className="mb-5 flex flex-col gap-1.5 sm:flex-row sm:items-end sm:justify-between md:mb-6">
+          <div>
+            <h2 className="heading-section font-bold text-white">Nossas soluções</h2>
+            <p className="mt-1 text-sm sm:text-base 2xl:text-lg text-[#CBE4F2]">
+              Segurança de rede, backup em nuvem e gestão pública em software livre.
+            </p>
+          </div>
         </div>
 
-        <div role="tablist" aria-label="Nossas soluções" className="grid gap-3 md:grid-cols-3 md:gap-4">
+        {/* 3-tab selector */}
+        <div
+          role="tablist"
+          aria-label="Nossas soluções"
+          className="grid gap-2.5 md:grid-cols-3 lg:gap-3"
+        >
           {SOLUTIONS.map((sol, idx) => {
             const isSelected = idx === activeIdx;
             const Icon = TAB_ICONS[sol.kind];
@@ -57,36 +46,36 @@ export function SolutionsShowcase() {
                 aria-selected={isSelected}
                 aria-controls={`panel-${sol.id}`}
                 onClick={() => setActiveIdx(idx)}
-                className={`group flex cursor-pointer items-start gap-3.5 rounded-2xl border p-4 text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DD3FC] sm:p-5 ${
+                className={`group flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-left transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DD3FC] 2xl:px-5 2xl:py-3.5 ${
                   isSelected
-                    ? 'border-[#7DD3FC] bg-surface shadow-[0_12px_30px_-16px_rgba(0,0,0,0.5)]'
-                    : 'border-[#2A6B8C] bg-[#0F4A66] hover:border-[#7DD3FC]/60 hover:bg-[#13557A]'
+                    ? 'border-white bg-white text-foreground shadow-md'
+                    : 'border-[#1E5673] bg-[#0B3C56]/80 text-white hover:border-[#67E8F9]/60 hover:bg-[#0E4866]'
                 }`}
               >
                 <span
                   aria-hidden="true"
-                  className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-colors ${
+                  className={`flex h-9 w-9 2xl:h-10 2xl:w-10 shrink-0 items-center justify-center rounded-lg border transition-colors ${
                     isSelected
                       ? 'border-brand bg-brand text-brand-foreground'
-                      : 'border-[#2A6B8C] bg-[#0B3C54] text-[#7DD3FC]'
+                      : 'border-[#256282] bg-[#072A3B] text-[#7DD3FC]'
                   }`}
                 >
-                  <Icon className="h-5 w-5" strokeWidth={1.6} />
+                  <Icon className="h-4 w-4 2xl:h-5 2xl:w-5" strokeWidth={1.6} />
                 </span>
                 <div className="min-w-0">
                   <span
-                    className={`block font-mono text-[11px] font-medium uppercase tracking-wider ${
-                      isSelected ? 'text-brand-ink' : 'text-[#BAE6FD]'
+                    className={`block text-sm 2xl:text-base font-bold leading-tight ${
+                      isSelected ? 'text-foreground' : 'text-white'
                     }`}
                   >
                     {sol.tag}
                   </span>
                   <span
-                    className={`mt-1 block text-base font-bold leading-snug ${
-                      isSelected ? 'text-foreground' : 'text-white'
+                    className={`mt-0.5 block truncate text-xs 2xl:text-sm ${
+                      isSelected ? 'text-muted-foreground' : 'text-[#CBE4F2]'
                     }`}
                   >
-                    {sol.title}
+                    {sol.summary}
                   </span>
                 </div>
               </button>
@@ -94,64 +83,92 @@ export function SolutionsShowcase() {
           })}
         </div>
 
+        {/* Tightly fitted tabpanel: text dictates height, absolute media fills right half with zero dead whitespace */}
         <div
           id={`panel-${current.id}`}
           role="tabpanel"
           aria-labelledby={`tab-${current.id}`}
-          className="mt-5 grid items-stretch overflow-hidden rounded-3xl border border-[#2A6B8C] bg-surface shadow-[0_24px_56px_-28px_rgba(0,0,0,0.55)] lg:grid-cols-[1.04fr_0.96fr]"
+          className="mt-3.5 grid items-stretch overflow-hidden rounded-2xl border border-[#235D7C] bg-surface text-foreground shadow-[0_20px_48px_-26px_rgba(0,0,0,0.55)] lg:grid-cols-12"
         >
-          <div className="flex flex-col justify-center p-6 sm:p-9 lg:p-11">
-            <Eyebrow>{current.tag}</Eyebrow>
-            <h3 className="mt-3 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+          <div className="flex flex-col justify-center p-5 sm:p-7 lg:col-span-7 2xl:p-8">
+            <h3 className="text-xl sm:text-2xl 2xl:text-[26px] font-bold leading-snug tracking-tight text-foreground">
               {current.title}
             </h3>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mt-2.5 max-w-[60ch] text-sm sm:text-base 2xl:text-[17px] leading-relaxed text-muted-foreground">
               {current.text}
             </p>
 
+            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+              {current.highlights.map((h) => (
+                <li
+                  key={h}
+                  className="flex items-start gap-2 text-xs sm:text-sm 2xl:text-[15px] font-medium text-foreground"
+                >
+                  <CheckCircle2
+                    className="mt-0.5 h-4 w-4 shrink-0 text-brand-ink"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+
             {current.tech && (
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div className="mt-4 flex flex-wrap gap-2">
                 {current.tech.map((t) => (
                   <Chip key={t}>{t}</Chip>
                 ))}
               </div>
             )}
 
-            <div className="mt-7 flex flex-wrap items-center gap-6">
+            <div className="mt-5 flex flex-wrap items-center gap-5 border-t border-border pt-4">
               <ButtonLink
                 href={current.href}
                 variant="primary"
                 arrow={!current.external}
                 external={current.external}
               >
-                Saiba mais
+                {current.ctaLabel}
               </ButtonLink>
               <ButtonLink href="/solucoes" variant="link" arrow>
-                Ver todas as soluções
+                Ver todas
               </ButtonLink>
             </div>
           </div>
 
-          <div className="grid min-h-[260px] overflow-hidden border-t border-border bg-slate-900 sm:min-h-[340px] lg:min-h-[420px] lg:border-t-0 lg:border-l">
-            {SOLUTIONS.map((sol, idx) => (
-              <div
-                key={sol.id}
-                aria-hidden={idx !== activeIdx}
-                className={`col-start-1 row-start-1 h-full w-full transition-opacity duration-300 ${
-                  idx === activeIdx ? 'opacity-100' : 'pointer-events-none opacity-0'
-                }`}
-              >
-                <Image
-                  src={sol.image}
-                  alt={sol.imageAlt}
-                  width={1080}
-                  height={806}
-                  loading="eager"
-                  sizes="(max-width: 1024px) 100vw, 580px"
-                  className="h-full w-full object-cover object-center"
-                />
-              </div>
-            ))}
+          <div
+            className={`relative min-h-[220px] overflow-hidden border-t border-border sm:min-h-[260px] lg:col-span-5 lg:min-h-[290px] lg:border-t-0 lg:border-l ${
+              current.imageFit === 'contain' ? 'bg-white' : 'bg-slate-900'
+            }`}
+          >
+            {SOLUTIONS.map((sol, idx) => {
+              const isActive = idx === activeIdx;
+              const isContain = sol.imageFit === 'contain';
+              return (
+                <div
+                  key={sol.id}
+                  aria-hidden={!isActive}
+                  className={`absolute inset-0 transition-opacity duration-300 ${
+                    isActive ? 'opacity-100' : 'pointer-events-none opacity-0'
+                  } ${isContain ? 'bg-white' : ''}`}
+                >
+                  <Image
+                    src={sol.image}
+                    alt={sol.imageAlt}
+                    fill
+                    priority={idx === 0}
+                    loading={idx === 0 ? undefined : 'eager'}
+                    sizes="(max-width: 1024px) 96vw, (max-width: 1800px) 580px, 760px"
+                    className={
+                      isContain
+                        ? 'object-contain object-center p-3 sm:p-4 2xl:p-5'
+                        : 'object-cover object-center'
+                    }
+                  />
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

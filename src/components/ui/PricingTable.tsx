@@ -51,8 +51,8 @@ export function PricingTable({
         </span>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-border bg-surface shadow-2xs lg:overflow-visible">
-        <table className="min-w-[600px] w-full table-fixed border-collapse text-left text-sm">
+      <div className="relative w-full max-w-full overflow-x-auto rounded-2xl border border-border bg-surface shadow-2xs lg:overflow-visible">
+        <table className="min-w-[600px] w-full table-fixed border-collapse text-left text-sm 2xl:text-[15px]">
           <caption className="sr-only">{caption}</caption>
           <colgroup>
             <col style={{ width: '44%' }} />
@@ -60,11 +60,11 @@ export function PricingTable({
               <col key={c.key} style={{ width: colWidth }} />
             ))}
           </colgroup>
-          <thead className="sticky top-[72px] z-10">
+          <thead className="sticky top-[var(--nav-h)] z-10">
             <tr>
               <th
                 scope="col"
-                className="sticky top-[72px] z-10 rounded-tl-2xl border-b border-border bg-surface/95 px-4 py-4 font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground backdrop-blur-xs sm:px-5"
+                className="sticky top-[var(--nav-h)] z-10 rounded-tl-2xl border-b border-border bg-surface/95 px-4 py-4 font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground backdrop-blur-xs sm:px-5"
               >
                 Recursos
               </th>
@@ -72,7 +72,7 @@ export function PricingTable({
                 <th
                   key={c.key}
                   scope="col"
-                  className={`sticky top-[72px] z-10 border-b border-border bg-surface/95 px-2 py-4 text-center text-xs font-bold text-foreground backdrop-blur-xs sm:px-3 sm:text-sm ${
+                  className={`sticky top-[var(--nav-h)] z-10 border-b border-border bg-surface/95 px-2 py-4 text-center text-xs font-bold text-foreground backdrop-blur-xs sm:px-3 sm:text-sm 2xl:text-[15px] ${
                     idx === columns.length - 1 ? 'rounded-tr-2xl' : ''
                   }`}
                 >

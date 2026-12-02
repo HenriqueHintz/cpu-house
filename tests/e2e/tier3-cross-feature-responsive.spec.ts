@@ -136,7 +136,7 @@ test.describe('Tier 3 — Pairwise Cross-Feature, Responsive & Visual Audit Suit
     await scrollToPercentAndSettle(page, 100);
 
     await expect(page.getByText('Desde 2007').first()).toBeVisible();
-    await expect(page.getByText(/2\s+estados atendidos/i).first()).toBeVisible();
+    await expect(page.getByText(/18\+\s*anos de mercado/i).first()).toBeVisible();
     await expect(page.getByText(/100%\s+open source/i).first()).toBeVisible();
   });
 
@@ -277,10 +277,14 @@ test.describe('Tier 3 — Pairwise Cross-Feature, Responsive & Visual Audit Suit
     await expect(page.locator('html')).not.toHaveClass(/\bdark\b/);
 
     await page.goto('/faq');
-    const faqSummary = page.locator('main summary').first();
-    await faqSummary.focus();
+    const faqButton = page.locator('main button[aria-expanded]').first();
+    const initialExpanded = await faqButton.getAttribute('aria-expanded');
+    await faqButton.focus();
     await page.keyboard.press('Enter');
-    await expect(page.locator('main details').first()).toHaveAttribute('open', '');
+    await expect(faqButton).toHaveAttribute(
+      'aria-expanded',
+      initialExpanded === 'true' ? 'false' : 'true'
+    );
 
     const privacyLink = page.getByRole('contentinfo').locator('a[href="/privacidade"]').first();
     await privacyLink.focus();
@@ -357,5 +361,63 @@ test.describe('Tier 3 — Pairwise Cross-Feature, Responsive & Visual Audit Suit
     await expect
       .poll(async () => targetHeading.evaluate((el) => el.getBoundingClientRect().top))
       .toBeLessThan(900);
+  });
+
+  test('T3-17: Widescreen 1920x1080 & Ultrawide 2560x1440 fluid container and typography scaling', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    await page.goto('/');
+    await expectNoHorizontalOverflow(page, 'T3-17 widescreen 1920');
+
+    const metrics1920 = await page.evaluate(() => {
+      const container = document.querySelector('.site-container')!;
+      const h1 = document.querySelector('h1')!;
+      return {
+        containerWidth: container.getBoundingClientRect().width,
+        h1Size: parseFloat(getComputedStyle(h1).fontSize),
+        bodySize: parseFloat(getComputedStyle(document.body).fontSize),
+      };
+    });
+    expect(metrics1920.containerWidth).toBeGreaterThanOrEqual(1560);
+    expect(metrics1920.h1Size).toBeGreaterThanOrEqual(52);
+    expect(metrics1920.bodySize).toBeGreaterThanOrEqual(17);
+    await expectAllImagesValid(page);
+    await captureAuditScreenshot(page, 'widescreen-1920-hero');
+
+    const solSection = page.locator('#solucoes');
+    const solPanel = solSection.locator('[role="tabpanel"]');
+    await solPanel.scrollIntoViewIfNeeded();
+    await expectAllImagesValid(page);
+    await captureAuditScreenshot(page, 'widescreen-1920-solucoes-seguranca');
+
+    const panelHeight1920 = await solPanel.evaluate((el) => el.getBoundingClientRect().height);
+    expect(panelHeight1920).toBeLessThanOrEqual(430);
+
+    await solSection.getByRole('tab', { name: /E-Cidade/i }).click();
+    await solPanel.scrollIntoViewIfNeeded();
+    await expectAllImagesValid(page);
+    await captureAuditScreenshot(page, 'widescreen-1920-solucoes-ecidade');
+
+    const numerosSection = page.locator('#numeros');
+    await numerosSection.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1600);
+    await expectAllImagesValid(page);
+    await captureAuditScreenshot(page, 'widescreen-1920-trajetoria-equipe');
+
+    await page.setViewportSize({ width: 2560, height: 1440 });
+    await page.goto('/');
+    await expectNoHorizontalOverflow(page, 'T3-17 ultrawide 2560');
+
+    const metrics2560 = await page.evaluate(() => {
+      const container = document.querySelector('.site-container')!;
+      const h1 = document.querySelector('h1')!;
+      return {
+        containerWidth: container.getBoundingClientRect().width,
+        h1Size: parseFloat(getComputedStyle(h1).fontSize),
+      };
+    });
+    expect(metrics2560.containerWidth).toBeGreaterThanOrEqual(1700);
+    expect(metrics2560.h1Size).toBeGreaterThanOrEqual(60);
   });
 });

@@ -214,10 +214,7 @@ test.describe('Tier 2 — Feature 4 & 5: Motion, Sticky Table, Keyboard, SVGs & 
     page,
   }) => {
     await page.goto('/');
-    const teamSection = page
-      .locator('section')
-      .filter({ hasText: /Nosso patrimônio intelectual/i })
-      .first();
+    const teamSection = page.locator('#equipe');
 
     const cristianoImg = teamSection.locator('img[alt*="Cristiano" i]').first();
     await expect(cristianoImg).toBeVisible();

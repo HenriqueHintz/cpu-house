@@ -14,6 +14,7 @@ export interface Service {
   id: string;
   icon: LucideIcon;
   title: string;
+  deliverable: string;
   short: string;
   long: string;
   href: string;
@@ -24,48 +25,60 @@ export const SERVICES: Service[] = [
     id: 'conectividade',
     icon: Network,
     title: 'Conectividade',
-    short: 'Consultoria e implementação de redes físicas: Ethernet, DSL, fibra óptica, Wi-Fi e VPNs.',
-    long: 'Consultoria e implementação de conectividade entre redes físicas: Ethernet, DSL, fibra óptica, Wi-Fi, VPNs e outras.',
+    deliverable: 'Fibra, cabeamento, Wi-Fi e VPNs',
+    short: 'Cabeamento estruturado, fibra óptica, Wi-Fi corporativo e VPNs entre unidades.',
+    long:
+      'Planejamos e implementamos redes físicas e interligações seguras entre matriz, filiais e trabalho remoto com Ethernet estruturada, fibra óptica, DSL, Wi-Fi corporativo e VPNs estáveis.',
     href: '/servicos#conectividade',
   },
   {
     id: 'seguranca',
     icon: ShieldCheck,
     title: 'Segurança',
-    short: 'Firewall e IDS formando uma camada de proteção eficaz para sua rede.',
-    long: 'Nossa solução de segurança utiliza firewall e IDS para proporcionar uma camada de proteção eficaz para a sua rede.',
+    deliverable: 'Firewall, IDS e filtro de acesso',
+    short: 'Firewall, detecção de intrusão (IDS) e regras claras de acesso por setor.',
+    long:
+      'Estruturamos camadas reais de proteção com firewall corporativo, detecção de intrusão (IDS) e proxy de filtragem para bloquear ameaças externas e organizar o uso da internet.',
     href: '/produtos/proxy',
   },
   {
     id: 'servidores',
     icon: Server,
     title: 'Servidores',
-    short: 'Especificação e instalação de servidores para domínio, arquivos, e-mail e sistemas.',
-    long: 'Especificamos e instalamos servidores para as mais diversas necessidades: domínio, armazenamento de arquivos, e-mails, sistemas e outros.',
+    deliverable: 'Domínio, arquivos, e-mail e sistemas',
+    short: 'Servidores Linux para domínio, pastas na rede, e-mail próprio e sistemas.',
+    long:
+      'Especificamos, homologamos e sustentamos servidores dedicados ou virtualizados para controlador de domínio, compartilhamento de arquivos com permissões, correio eletrônico e sistemas internos.',
     href: '/produtos/samba_ad',
   },
   {
     id: 'suporte-proativo',
     icon: LifeBuoy,
     title: 'Suporte Pró-ativo',
-    short: 'Manutenções preventivas em estações e servidores para evitar paradas repentinas.',
-    long: 'Faça manutenções preventivas em seu parque de estações de trabalho e servidores e evite problemas com paradas repentinas.',
+    deliverable: 'Visitas agendadas e inventário online',
+    short: 'Manutenções preventivas em estações e servidores antes que virem parada.',
+    long:
+      'Realizamos manutenções preventivas programadas em todo o parque de computadores e servidores, apoiadas por inventário online para agir antes que um defeito interrompa o trabalho.',
     href: '/servicos/preventivas',
   },
   {
     id: 'treinamento',
     icon: GraduationCap,
     title: 'Treinamento',
-    short: 'Capacitação nas nossas soluções e preparação para certificações GNU/Linux.',
-    long: 'Fornecemos treinamento para o uso de nossas soluções e preparação para exames de certificações básicas em GNU/Linux.',
+    deliverable: 'Operação interna e base GNU/Linux',
+    short: 'Capacitação prática na operação e preparo para certificações GNU/Linux.',
+    long:
+      'Treinamos times técnicos e operacionais no uso diário das soluções implantadas e na preparação sólida para exames e certificações em ambiente GNU/Linux.',
     href: '/servicos#treinamento',
   },
   {
     id: 'backup',
     icon: DatabaseBackup,
     title: 'Estratégia de Backup',
-    short: 'Gestão da informação com rotinas sólidas de backup e restauração.',
-    long: 'Otimize a gestão da informação, separando o que é verdadeiramente importante e mantendo uma rotina sólida de backup e restauração.',
+    deliverable: 'Cópias criptografadas e restauração testada',
+    short: 'Rotinas automáticas de cópia e restauração dentro e fora da empresa.',
+    long:
+      'Estruturamos políticas de retenção e recuperação de dados para proteger documentos fiscais, bancos de dados e pastas departamentais, com testes regulares de restauração.',
     href: '/servicos#backup',
   },
 ];
@@ -75,11 +88,17 @@ export interface Solution {
   kind: 'seguranca' | 'backup' | 'ecidade';
   tag: string;
   title: string;
+  summary: string;
   text: string;
+  highlights: string[];
   tech?: string[];
   image: string;
+  imageWidth: number;
+  imageHeight: number;
+  imageFit?: 'cover' | 'contain';
   imageAlt: string;
   href: string;
+  ctaLabel: string;
   external?: boolean;
 }
 
@@ -88,91 +107,139 @@ export const SOLUTIONS: Solution[] = [
     id: 'seguranca-corporativa',
     kind: 'seguranca',
     tag: 'Segurança Corporativa',
-    title: 'Controle de acesso à web',
-    text: 'Acesso consciente aos recursos computacionais é fundamental para a produtividade da sua equipe. Tenha controle do que pode ser acessado: sites da Internet, compartilhamentos ou serviços de rede. Bloqueie sites indevidos, priorize a banda necessária para cada serviço e otimize a velocidade de navegação.',
+    title: 'Controle de acesso à internet',
+    summary: 'Filtro web, cache e banda por setor',
+    text:
+      'Definimos o que cada setor pode acessar, bloqueamos sites maliciosos e reservamos banda para os sistemas essenciais da empresa.',
+    highlights: [
+      'Regras por departamento, horário e grupo de usuários',
+      'Economia real de link de internet e bloqueio de malwares',
+    ],
     tech: ['Squid', 'SquidGuard', 'DansGuardian'],
     image: '/images/sol-firewall-fibra.webp',
+    imageWidth: 1080,
+    imageHeight: 806,
+    imageFit: 'cover',
     imageAlt:
       'Appliance de firewall corporativo 1U e patch panel Gigabit com cabos azuis estruturados e transceptores de fibra óptica',
     href: '/produtos/proxy',
+    ctaLabel: 'Ver Servidor Proxy',
   },
   {
     id: 'backup-nuvem',
     kind: 'backup',
     tag: 'Backup em Nuvem',
-    title: 'Seus dados disponíveis e íntegros',
-    text: 'Não fique vulnerável a calamidades e reveses. Com o backup em nuvem você garante a disponibilidade e a integridade das suas informações de forma segura e simplificada, com criptografia e de acordo com a LGPD. E tudo isso de forma transparente.',
+    title: 'Backup externo adequado à LGPD',
+    summary: 'Cópia criptografada fora da empresa',
+    text:
+      'Cópias automáticas em nuvem com criptografia e retenção alinhada à LGPD para proteger seus dados contra panes, perdas e ransomware.',
+    highlights: [
+      'Criptografia antes mesmo de o arquivo sair do seu servidor',
+      'Retenção organizada em conformidade com a LGPD',
+    ],
     tech: ['Criptografia', 'LGPD'],
     image: '/images/sol-backup-vault.webp',
+    imageWidth: 1080,
+    imageHeight: 806,
+    imageFit: 'cover',
     imageAlt:
       'Corredor de armazenamento corporativo com racks protegidos por trava de aço e gavetas de discos de alta disponibilidade para backup LGPD',
     href: '/contato',
+    ctaLabel: 'Falar sobre backup',
   },
   {
     id: 'e-cidade',
     kind: 'ecidade',
     tag: 'E-Cidade',
-    title: 'Gestão integrada de municípios',
-    text: 'O e-cidade informatiza a gestão dos municípios brasileiros de forma integrada, contemplando Prefeitura, Câmara, autarquias, fundações e outros entes. Além da economia de recursos, oferece liberdade de escolha de fornecedores e garantia de continuidade, por ser software público apoiado pelo Ministério do Planejamento.',
-    tech: ['Software público'],
-    image: '/images/sol-ecidade-operacao.webp',
+    title: 'Gestão pública municipal integrada',
+    summary: 'Software público livre de licenças',
+    text:
+      'Informatiza Prefeitura, Câmara, autarquias e fundações em uma base única, com economia de recursos e liberdade total por ser software público.',
+    highlights: [
+      'Integração nativa entre áreas Tributária, Financeira, Saúde, Educação e RH',
+      'Liberdade de fornecedor e continuidade garantida por software público',
+    ],
+    tech: ['Software público', '8 módulos integrados'],
+    image: '/images/sol-ecidade-modulos.webp',
+    imageWidth: 1144,
+    imageHeight: 1100,
+    imageFit: 'contain',
     imageAlt:
-      'Estação de gestão pública municipal moderna com arquitetura iluminada por luz natural e ambiente operacional para o sistema e-Cidade',
+      'Diagrama oficial do software público e-Cidade conectando os módulos Cidadão, Gestor, Recursos Humanos, Patrimonial, Tributário, Financeiro, Saúde e Educação',
     href: 'https://ecidade.softwarepublico.org/',
+    ctaLabel: 'Portal e-Cidade',
     external: true,
   },
 ];
 
 export const PRODUCTS = [
   {
-    title: 'E-mail Institucional',
-    text: 'Solução completa e segura de e-mail institucional, com anti-spam, antivírus e criptografia.',
+    title: 'E-mail Institucional (Mailhost)',
+    text: 'Correio corporativo próprio com anti-spam, antivírus, webmail e criptografia.',
     href: '/produtos/mailhost',
     tag: 'Mailhost',
   },
   {
-    title: 'Proxy / Controle Web',
-    text: 'Aceleração, controle e monitoramento do acesso à web, com filtragem de conteúdo indesejável.',
+    title: 'Servidor Proxy / Controle Web',
+    text: 'Cache local, monitoramento de banda e bloqueio de sites impróprios ou maliciosos.',
     href: '/produtos/proxy',
     tag: 'Proxy',
   },
   {
-    title: 'Samba4 AD',
-    text: 'Gerência completa de usuários e serviços de rede, sem custo de licenças.',
+    title: 'Samba4 AD Small Business',
+    text: 'Domínio centralizado compatível com Active Directory sem custo de licença CAL.',
     href: '/produtos/samba_ad',
     tag: 'Samba4 AD',
   },
 ];
 
 export const TEAM = [
-  { name: 'Cristiano Furtado', role: 'Chief Executive Officer (CEO)', photo: '/images/team-cristiano-furtado.jpg' },
-  { name: 'Davi Furtado', role: 'Analista de Suporte', photo: '/images/team-davi-furtado.jpg' },
-  { name: 'Moisés Dantas', role: 'Analista de Suporte', photo: '/images/team-moises-dantas.jpg' },
+  {
+    name: 'Cristiano Furtado',
+    role: 'Fundador & CEO',
+    bio: 'À frente da CPU House desde 2007 em arquitetura Linux e infraestrutura.',
+    photo: '/images/team-cristiano-furtado.jpg',
+  },
+  {
+    name: 'Davi Furtado',
+    role: 'Analista de Suporte',
+    bio: 'Sustentação de servidores, redes estruturadas e revisões preventivas.',
+    photo: '/images/team-davi-furtado.jpg',
+  },
+  {
+    name: 'Moisés Dantas',
+    role: 'Analista de Suporte',
+    bio: 'Diagnóstico de estações, inventário técnico e suporte remoto ágil.',
+    photo: '/images/team-moises-dantas.jpg',
+  },
 ].map((m) => ({
   ...m,
   linkedin: `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(`${m.name} CPU House`)}`,
 }));
 
 export const STATS = [
-  { label: 'Desde', to: 2007, suffix: '', note: 'fundação em 1º de março' },
-  { label: 'Anos de experiência', to: 18, suffix: '+', note: 'Lauro de Freitas, Bahia' },
-  { label: 'Open source', to: 100, suffix: '%', note: 'tecnologias consagradas' },
+  { label: 'Desde', to: 2007, suffix: '', note: 'fundada em 1º de março na Bahia' },
+  { label: 'Anos de mercado', to: 18, suffix: '+', note: 'redes corporativas e públicas' },
+  { label: 'Open source', to: 100, suffix: '%', note: 'tecnologias livres sem amarras' },
 ];
 
 export const TIMELINE = [
   {
     year: '2007',
-    text: 'Fundação em 1º de março, como empresa do comércio varejista de equipamentos e suprimentos de informática.',
+    text: 'Fundação em 1º de março em Lauro de Freitas (BA), iniciando no comércio varejista de equipamentos e suprimentos de informática.',
   },
   {
     year: '2014',
-    text: 'A consultoria em gestão, o suporte técnico e a prestação de serviços de TI passam a ser a atividade principal.',
+    text: 'Virada estratégica: a consultoria em gestão, o suporte técnico próximo e os projetos de infraestrutura passam a ser o coração da empresa.',
   },
   {
     year: '2018',
-    text: 'Início dos serviços em modalidade SaaS em nuvem para empresas do setor de TI e clientes corporativos.',
+    text: 'Expansão para serviços gerenciados e plataformas SaaS em nuvem voltadas a empresas de TI e ambientes corporativos.',
   },
-  { year: 'Hoje', text: null },
+  {
+    year: 'Hoje',
+    text: 'Atendimento presencial na Região Metropolitana de Salvador e suporte remoto contínuo para empresas e municípios em todo o Brasil.',
+  },
 ];
 
 export const OPEN_SOURCE = [
@@ -203,7 +270,7 @@ export const CRIANCAS_HACKERS = [
 export const PREVENTIVA_ASSETS = [
   'Hardwares utilizados e disponíveis',
   'Histórico de manutenção do hardware',
-  'Sistemas operacionais instalados',
+  'Sistemas Operacionais instalados',
   'Atualizações de segurança e otimização aplicadas',
   'Softwares e licenças instalados e em uso',
   'Controle do acesso aos dispositivos',
@@ -211,21 +278,39 @@ export const PREVENTIVA_ASSETS = [
 ];
 
 export const INVENTARIO_BENEFITS = [
-  'Preventivas previamente agendadas, com seu acompanhamento',
-  'Checklist online, automático ou feito por nossos técnicos',
-  'Acesso exclusivo, seguro e intransferível ao inventário e aos relatórios',
-  'Check-in, check-out, relocação, desativação ou reserva de dispositivos',
-  'Controle online das licenças de software em uso',
-  'Controle primário da atribuição e reserva de escopos IP na rede',
-  'Abertura e controle de chamados pela Área do Cliente',
-  'Avaliação de cada atendimento prestado via web',
+  'Preventivas previamente agendadas com seu acompanhamento',
+  'Checklist online automático ou feito por nossos técnicos',
+  'Acesso exclusivo único, seguro e intransferível ao seu inventário e relatórios',
+  'Possibilidade de check-in, check-out, relocação, desativação ou reserva de dispositivos',
+  'Controle online das licenças de software em uso na sua infraestrutura',
+  'Controle primário da atribuição e reservas de escopos IP na rede',
+  'Abertura e controle de seus chamados a partir da Área do Cliente',
+  'A sua avaliação em todos os atendimentos prestados via WEB',
 ];
 
 export const PROXY_ADVANTAGES = [
-  { title: 'Economia de banda', text: 'Menos consumo do plano de acesso à Internet contratado.' },
-  { title: 'Controle de acesso', text: 'Controle das informações acessadas pelos funcionários.' },
-  { title: 'Anonimato e segurança', text: 'Acesso conciliado à Internet, preservando o anonimato e a segurança dos usuários.' },
-  { title: 'Resposta mais rápida', text: 'Cache reduz o tempo de acesso a grandes volumes de informação já consultados.' },
-  { title: 'Política de uso aceitável', text: 'Imposição de uma política de acesso aceitável a determinado conteúdo.' },
-  { title: 'Menos carga administrativa', text: 'Alívio das sobrecargas administrativas de recursos da rede.' },
+  {
+    title: 'Economia de banda',
+    text: 'Reduz o consumo desnecessário do link contratado, mantendo a internet livre para os sistemas da empresa.',
+  },
+  {
+    title: 'Controle de acesso',
+    text: 'Define com clareza o que cada setor pode acessar durante o expediente, sem bloqueios arbitrários.',
+  },
+  {
+    title: 'Anonimato e segurança',
+    text: 'Acesso conciliado à Internet, protegendo as estações internas e a privacidade dos usuários na rede.',
+  },
+  {
+    title: 'Tempo de resposta menor',
+    text: 'O cache local acelera o carregamento a grandes volumes de arquivos e páginas consultados repetidamente.',
+  },
+  {
+    title: 'Política de uso aceitável',
+    text: 'Aplica na prática as regras de governança e conformidade da empresa sobre conteúdos sensíveis.',
+  },
+  {
+    title: 'Menos carga administrativa',
+    text: 'Diminui sobrecargas administrativas na equipe de TI com perfis centralizados e relatórios claros.',
+  },
 ];

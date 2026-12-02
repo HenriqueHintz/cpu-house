@@ -83,7 +83,7 @@ export default function RootLayout({
         <JsonLd />
         <MotionLenisProvider>
           <Navbar />
-          <main id="main-content" className="min-h-[calc(100vh-72px)] pt-[72px]">
+          <main id="main-content" className="min-h-[calc(100vh-var(--nav-h))] pt-[var(--nav-h)]">
             {children}
           </main>
           <Footer />

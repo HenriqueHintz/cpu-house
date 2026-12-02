@@ -1,10 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, ExternalLink } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ExternalLink, Phone } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { Reveal } from '@/components/ui/Reveal';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
-import { WordReveal } from '@/components/ui/WordReveal';
 
 type ButtonVariant = 'primary' | 'secondary' | 'link' | 'onDark';
 
@@ -13,12 +11,12 @@ const BUTTON_BASE =
 
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    'h-12 rounded-xl bg-brand px-6 text-base text-brand-foreground shadow-[0_1px_2px_rgba(11,79,108,0.18),0_8px_20px_-8px_rgba(11,79,108,0.45)] hover:bg-brand-hover hover:-translate-y-0.5',
+    'h-12 2xl:h-13 rounded-xl bg-brand px-6 2xl:px-7 text-base 2xl:text-[17px] text-brand-foreground shadow-[0_1px_2px_rgba(11,79,108,0.16),0_10px_22px_-10px_rgba(11,79,108,0.4)] hover:bg-brand-hover hover:-translate-y-0.5',
   secondary:
-    'h-12 rounded-xl border border-border bg-surface px-6 text-base text-foreground shadow-2xs hover:bg-muted hover:border-border-strong',
-  link: 'group text-base font-medium text-brand-ink hover:underline underline-offset-4',
+    'h-12 2xl:h-13 rounded-xl border border-border bg-surface px-6 2xl:px-7 text-base 2xl:text-[17px] text-foreground shadow-2xs hover:bg-muted hover:border-border-strong',
+  link: 'group text-base 2xl:text-[17px] font-semibold text-brand-ink hover:underline underline-offset-4',
   onDark:
-    'h-12 rounded-xl bg-accent px-6 text-base font-semibold text-accent-foreground shadow-[0_8px_24px_-8px_rgba(34,184,207,0.5)] hover:brightness-95 hover:-translate-y-0.5',
+    'h-12 2xl:h-13 rounded-xl bg-white px-6 2xl:px-7 text-base 2xl:text-[17px] font-semibold text-petroleum-deep shadow-[0_10px_24px_-10px_rgba(0,0,0,0.35)] hover:bg-surface-tint hover:-translate-y-0.5 focus-visible:ring-white focus-visible:ring-offset-petroleum-deep',
 };
 
 export function ButtonLink({
@@ -40,11 +38,11 @@ export function ButtonLink({
   const icon = arrow ? (
     <ArrowRight
       className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1"
-      strokeWidth={1.5}
+      strokeWidth={1.6}
       aria-hidden="true"
     />
   ) : external ? (
-    <ExternalLink className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+    <ExternalLink className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
   ) : null;
 
   if (external) {
@@ -83,11 +81,11 @@ export function Card({
 
 export function CardLinkLabel({ children }: { children: ReactNode }) {
   return (
-    <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-brand-ink">
+    <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm 2xl:text-[15px] font-semibold text-brand-ink">
       {children}
       <ArrowRight
         className="h-4 w-4 transition-transform duration-150 group-hover/card:translate-x-1"
-        strokeWidth={1.5}
+        strokeWidth={1.6}
         aria-hidden="true"
       />
     </span>
@@ -96,8 +94,7 @@ export function CardLinkLabel({ children }: { children: ReactNode }) {
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <p className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.08em] text-brand-ink">
-      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
+    <p className="text-sm 2xl:text-[15px] font-semibold tracking-tight text-brand-ink">
       {children}
     </p>
   );
@@ -128,25 +125,20 @@ export function Section({
         : 'bg-background';
 
   return (
-    <section
-      id={id}
-      className={`py-16 md:py-22 ${toneClass} ${className}`}
-    >
-      <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
+    <section id={id} className={`py-12 md:py-16 2xl:py-20 ${toneClass} ${className}`}>
+      <div className="site-container">
         {(eyebrow || title || intro) && (
-          <div className="mb-12 max-w-3xl md:mb-16">
+          <div className="mb-8 max-w-[64ch] md:mb-10 2xl:mb-12">
             {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
             {title && (
-              <WordReveal
-                as="h2"
-                text={title}
-                className="mt-3 text-3xl font-bold tracking-[-0.025em] text-foreground sm:text-4xl"
-              />
+              <h2 className="heading-section mt-1.5 font-bold text-foreground">
+                {title}
+              </h2>
             )}
             {intro && (
-              <Reveal delay={0.05}>
-                <div className="mt-4 text-lg leading-relaxed text-muted-foreground">{intro}</div>
-              </Reveal>
+              <div className="mt-2.5 text-base 2xl:text-lg leading-relaxed text-muted-foreground">
+                {intro}
+              </div>
             )}
           </div>
         )}
@@ -162,33 +154,24 @@ export function PageHero({
   subtitle,
   children,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   subtitle?: ReactNode;
   children?: ReactNode;
 }) {
   return (
     <header className="relative overflow-hidden border-b border-border bg-white">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(560px circle at 85% 20%, rgba(14, 165, 233, 0.08), transparent 70%), linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)',
-        }}
-      />
-      <div className="relative mx-auto w-full max-w-[1200px] px-4 py-14 sm:px-6 md:py-20 lg:px-8">
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <WordReveal
-          as="h1"
-          immediate
-          text={title}
-          className="mt-4 max-w-3xl text-4xl font-bold tracking-[-0.03em] text-foreground sm:text-5xl"
-        />
-        {subtitle && (
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{subtitle}</p>
-        )}
-        {children && <div className="mt-8 flex flex-wrap items-center gap-4">{children}</div>}
+      <div className="site-container py-14 md:py-20 2xl:py-24">
+        <div className="max-w-[74ch]">
+          {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+          <h1 className="heading-page mt-2 font-bold text-foreground">
+            {title}
+          </h1>
+          {subtitle && (
+            <p className="text-lead mt-5 max-w-[64ch] text-muted-foreground">{subtitle}</p>
+          )}
+          {children && <div className="mt-8 flex flex-wrap items-center gap-4">{children}</div>}
+        </div>
       </div>
     </header>
   );
@@ -206,30 +189,30 @@ export function CtaBlock({
   href: string;
 }) {
   return (
-    <section className="bg-background py-14 md:py-20">
-      <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <Reveal className="relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 px-6 py-12 text-center text-white shadow-[0_24px_60px_-24px_rgba(15,23,42,0.35)] sm:px-12 md:py-16">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-30"
-            style={{
-              backgroundImage:
-                'radial-gradient(circle at 50% 0%, rgba(34, 184, 207, 0.28), transparent 60%), linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)',
-              backgroundSize: '100% 100%, 36px 36px, 36px 36px',
-            }}
-          />
-          <div className="relative z-10">
-            <h2 className="mx-auto max-w-2xl text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
+    <section className="bg-background py-14 md:py-20 2xl:py-24">
+      <div className="site-container">
+        <div className="grid items-center gap-8 rounded-3xl bg-petroleum-deep px-6 py-10 text-white shadow-[0_24px_54px_-28px_rgba(7,42,59,0.55)] sm:px-10 md:py-14 lg:grid-cols-[1.25fr_0.75fr] lg:px-14 2xl:px-16 2xl:py-16">
+          <div>
+            <h2 className="heading-section font-bold text-white">
               {title}
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-[#C4DFEE]">{text}</p>
-            <div className="mt-8 flex justify-center">
-              <ButtonLink href={href} variant="onDark" external>
-                {label}
-              </ButtonLink>
-            </div>
+            <p className="text-lead mt-4 max-w-[58ch] text-[#D4E7F2]">
+              {text}
+            </p>
           </div>
-        </Reveal>
+          <div className="flex flex-col items-start gap-4 lg:items-end">
+            <ButtonLink href={href} variant="onDark" external>
+              {label}
+            </ButtonLink>
+            <a
+              href="tel:+5571981797556"
+              className="inline-flex items-center gap-2 text-sm 2xl:text-[15px] font-medium text-[#CBE4F2] transition-colors hover:text-white hover:underline"
+            >
+              <Phone className="h-4 w-4 shrink-0 text-[#7DD3FC]" strokeWidth={1.6} aria-hidden="true" />
+              <span className="tabular-nums">Ou ligue: (71) 98179-7556 · Lauro de Freitas, BA</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -237,7 +220,7 @@ export function CtaBlock({
 
 export function Chip({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center rounded-full border border-border bg-surface px-3.5 py-1.5 font-mono text-xs font-medium text-foreground shadow-2xs">
+    <span className="inline-flex items-center rounded-lg border border-border bg-surface px-3 py-1.5 font-mono text-xs 2xl:text-[13px] font-medium text-foreground">
       {children}
     </span>
   );
@@ -245,7 +228,7 @@ export function Chip({ children }: { children: ReactNode }) {
 
 export function IconBadge({ children }: { children: ReactNode }) {
   return (
-    <span className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-brand/15 bg-surface-tint text-brand-ink transition-colors duration-200 group-hover/card:bg-brand group-hover/card:text-brand-foreground">
+    <span className="mb-4 inline-flex h-11 w-11 2xl:h-12 2xl:w-12 items-center justify-center rounded-xl border border-brand/15 bg-surface-tint text-brand-ink transition-colors duration-200 group-hover/card:bg-brand group-hover/card:text-brand-foreground">
       {children}
     </span>
   );
@@ -254,11 +237,13 @@ export function IconBadge({ children }: { children: ReactNode }) {
 export function TeamCard({
   name,
   role,
+  bio,
   photo,
   linkedin,
 }: {
   name: string;
   role: string;
+  bio?: string;
   photo?: string;
   linkedin: string;
 }) {
@@ -268,47 +253,59 @@ export function TeamCard({
     .slice(0, 2)
     .join('');
   return (
-    <Card className="items-center text-center">
-      <div className="group/photo relative h-28 w-28 overflow-hidden rounded-full border-2 border-border bg-muted p-0.5 transition-colors duration-200 group-hover/card:border-brand/50">
-        <div className="h-full w-full overflow-hidden rounded-full bg-muted">
-          {photo ? (
-            <Image
-              src={photo}
-              alt={`Foto de ${name}, ${role} da CPU House`}
-              width={112}
-              height={112}
-              loading="eager"
-              className="h-full w-full object-cover object-top transition-transform duration-300 group-hover/card:scale-[1.03]"
-            />
-          ) : (
-            <span
-              aria-hidden="true"
-              className="flex h-full w-full items-center justify-center bg-surface-tint font-mono text-2xl font-semibold text-brand-ink"
-            >
-              {initials}
-            </span>
-          )}
+    <article className="card-surface flex h-full flex-col justify-between rounded-2xl border border-border bg-surface p-5 2xl:p-6">
+      <div>
+        <div className="flex items-center gap-3.5">
+          <div className="relative h-16 w-16 2xl:h-20 2xl:w-20 shrink-0 overflow-hidden rounded-full border border-border bg-muted">
+            {photo ? (
+              <Image
+                src={photo}
+                alt={`Foto de ${name}, ${role} da CPU House`}
+                width={96}
+                height={96}
+                loading="eager"
+                className="h-full w-full rounded-full object-cover object-top"
+              />
+            ) : (
+              <span
+                aria-hidden="true"
+                className="flex h-full w-full items-center justify-center bg-surface-tint font-mono text-lg font-semibold text-brand-ink"
+              >
+                {initials}
+              </span>
+            )}
+          </div>
+          <div className="min-w-0">
+            <h3 className="text-base 2xl:text-lg font-bold text-foreground">{name}</h3>
+            <p className="mt-0.5 text-xs 2xl:text-sm font-medium text-brand-ink">{role}</p>
+          </div>
         </div>
+        {bio && (
+          <p className="mt-3 text-sm 2xl:text-[15px] leading-snug text-muted-foreground">
+            {bio}
+          </p>
+        )}
       </div>
-      <h3 className="mt-5 text-lg font-semibold text-foreground">{name}</h3>
-      <p className="mt-1 text-sm text-muted-foreground">{role}</p>
-      <a
-        href={linkedin}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`LinkedIn de ${name}`}
-        className="mt-4 inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-sm font-medium text-brand-ink transition-colors hover:bg-surface-tint hover:underline"
-      >
-        LinkedIn
-        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-      </a>
-    </Card>
+
+      <div className="mt-4 border-t border-border/80 pt-3">
+        <a
+          href={linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`LinkedIn de ${name}`}
+          className="inline-flex items-center gap-1 text-xs 2xl:text-sm font-semibold text-brand-ink transition-colors hover:underline"
+        >
+          LinkedIn
+          <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
+        </a>
+      </div>
+    </article>
   );
 }
 
 export function BrowserMockup({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <figure className="overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_20px_50px_-22px_rgba(15,23,42,0.2)]">
+    <figure className="overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_18px_42px_-22px_rgba(15,23,42,0.16)]">
       <div className="flex items-center gap-2 border-b border-border bg-muted/80 px-4 py-3">
         <span className="h-2.5 w-2.5 rounded-full bg-slate-300" aria-hidden="true" />
         <span className="h-2.5 w-2.5 rounded-full bg-slate-300" aria-hidden="true" />
@@ -317,7 +314,7 @@ export function BrowserMockup({ title, children }: { title: string; children: Re
           {title}
         </span>
       </div>
-      <div className="p-5">{children}</div>
+      <div className="p-5 2xl:p-7">{children}</div>
     </figure>
   );
 }

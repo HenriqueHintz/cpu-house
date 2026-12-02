@@ -40,9 +40,9 @@ export const COMPANY = {
   foundingDate: '2007-03-01',
   foundingYear: 2007,
   tagline:
-    'Consultoria e soluções corporativas em TI com tecnologias open source consagradas desde 2007.',
+    'Desde 2007 em Lauro de Freitas (BA), cuidamos de servidores, redes, segurança e backup em nuvem com software livre e atendimento humano direto.',
   shortDescription:
-    'Consultoria e soluções corporativas em TI com foco em servidores, segurança, backup em nuvem e suporte pró-ativo com software livre e conformidade LGPD.',
+    'Consultoria e infraestrutura de TI desde 2007: servidores Linux, controle de internet, e-mail corporativo, backup em nuvem adequado à LGPD e manutenção preventiva.',
   logo: {
     src: '/images/logo-cpuhouse.jpg',
     alt: 'CPU House — Consultoria e Soluções em TI',

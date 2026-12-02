@@ -173,7 +173,7 @@ test.describe('Tier 1 — Feature 1: Visual Theme, Tokens & Typography', () => {
 
       expect(audit.emojiFound, `Unexpected emoji on ${route}`).toBeNull();
       if (audit.maxContainerWidth > 0) {
-        expect(audit.maxContainerWidth).toBeLessThanOrEqual(1280);
+        expect(audit.maxContainerWidth).toBeLessThanOrEqual(1800);
       }
     }
   });
