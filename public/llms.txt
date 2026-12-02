@@ -1,0 +1,21 @@
+# CPU House — Consultoria e Soluções em TI
+
+> Consultoria e infraestrutura de TI desde 2007, em Lauro de Freitas (BA): servidores Linux, controle de acesso à internet, e-mail corporativo, backup em nuvem adequado à LGPD e manutenção preventiva, com software livre e atendimento humano direto.
+
+## Páginas principais
+
+- [Início](https://cpuhouse.com.br/): visão geral dos serviços e soluções
+- [Serviços](https://cpuhouse.com.br/servicos): conectividade, segurança, servidores, suporte pró-ativo, treinamento e estratégia de backup
+- [Preventiva Corporativa](https://cpuhouse.com.br/servicos/preventivas): manutenção preventiva com inventário online
+- [Soluções](https://cpuhouse.com.br/solucoes): segurança de rede, backup externo adequado à LGPD e gestão pública (e-Cidade)
+- [E-mail Institucional (Mailhost)](https://cpuhouse.com.br/produtos/mailhost): planos e recursos de e-mail corporativo
+- [Servidor Proxy / Controle Web](https://cpuhouse.com.br/produtos/proxy): controle e auditoria do acesso à internet
+- [Samba4 AD Small Business](https://cpuhouse.com.br/produtos/samba_ad): controlador de domínio em software livre
+- [Empresa](https://cpuhouse.com.br/empresa): história, equipe e projeto social
+- [FAQ](https://cpuhouse.com.br/faq): perguntas frequentes
+- [Contato](https://cpuhouse.com.br/contato): telefones, endereço e WhatsApp
+
+## Informações legais
+
+- [Política de Privacidade (LGPD)](https://cpuhouse.com.br/privacidade)
+- [Termos de Uso](https://cpuhouse.com.br/termos)
