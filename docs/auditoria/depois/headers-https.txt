@@ -1,0 +1,27 @@
+HTTP/1.1 200 OK
+Date: Wed, 02 Dec 2026 16:48:29 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Age: 0
+Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=k8ZlwnL0WgvBywKxFY%2F90seRgVAbQ0MhDPsGjFj3ttrYNTOiHgJcoDXxyazF1gvEk7ytAtSLLDrdecjr%2B6HOGwSToIT3WODao%2FEZyx7BR9eefDPYj9jxmgGWqfxUv%2B%2F1Xwk%3D"}]}
+content-security-policy: default-src 'self'; script-src 'self' 'nonce-Mjc0ZTdkMGUtZjE5NS00MzAyLTg4Y2YtNGIxNGI4NTk0ZTc3' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+content-security-policy-report-only: require-trusted-types-for 'script'
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+link: </_next/static/immutable/media/07c7676b89ed2778-s.p.45535valc9rzk.woff2>; rel=preload; as="font"; crossorigin=""; nonce="Mjc0ZTdkMGUtZjE5NS00MzAyLTg4Y2YtNGIxNGI4NTk0ZTc3"; type="font/woff2", </_next/static/immutable/media/82450a180bcad83c-s.p.2ywnh8m32q6p0.woff2>; rel=preload; as="font"; crossorigin=""; nonce="Mjc0ZTdkMGUtZjE5NS00MzAyLTg4Y2YtNGIxNGI4NTk0ZTc3"; type="font/woff2"
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+referrer-policy: strict-origin-when-cross-origin
+Server: cloudflare
+strict-transport-security: max-age=63072000
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-matched-path: /
+x-vercel-cache: MISS
+x-vercel-id: gru1::iad1::wjrcq-1796230109297-0d89ddb8787f
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+cf-cache-status: DYNAMIC
+CF-RAY: a63bd1c6d84bbe73-GRU
+alt-svc: h3=":443"; ma=86400
+
