@@ -73,7 +73,7 @@ export function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="inline-flex items-center py-0.5 text-sm 2xl:text-[15px] text-[#F2F8FC] transition-colors hover:text-[#7DD3FC]"
+                      className="inline-flex min-h-[32px] items-center py-1 text-sm 2xl:text-[15px] text-[#F2F8FC] transition-colors hover:text-[#7DD3FC]"
                     >
                       {link.label}
                     </Link>
@@ -94,7 +94,7 @@ export function Footer() {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 py-0.5 text-sm 2xl:text-[15px] text-[#F2F8FC] transition-colors hover:text-[#7DD3FC]"
+                        className="inline-flex min-h-[32px] items-center gap-1.5 py-1 text-sm 2xl:text-[15px] text-[#F2F8FC] transition-colors hover:text-[#7DD3FC]"
                       >
                         {link.label}
                         <ExternalLink
@@ -106,7 +106,7 @@ export function Footer() {
                     ) : (
                       <Link
                         href={link.href}
-                        className="inline-flex items-center py-0.5 text-sm 2xl:text-[15px] text-[#F2F8FC] transition-colors hover:text-[#7DD3FC]"
+                        className="inline-flex min-h-[32px] items-center py-1 text-sm 2xl:text-[15px] text-[#F2F8FC] transition-colors hover:text-[#7DD3FC]"
                       >
                         {link.label}
                       </Link>

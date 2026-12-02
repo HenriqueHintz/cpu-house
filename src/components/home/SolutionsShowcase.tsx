@@ -157,8 +157,6 @@ export function SolutionsShowcase() {
                     src={sol.image}
                     alt={sol.imageAlt}
                     fill
-                    priority={idx === 0}
-                    loading={idx === 0 ? undefined : 'eager'}
                     sizes="(max-width: 1024px) 96vw, (max-width: 1800px) 580px, 760px"
                     className={
                       isContain

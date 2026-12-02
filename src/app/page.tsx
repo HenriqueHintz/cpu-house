@@ -90,7 +90,6 @@ export default function HomePage() {
                 src="/images/preventiva-diagnostico.webp"
                 alt="Especialista realizando manutenção preventiva e diagnóstico técnico em hardware de servidor corporativo"
                 fill
-                loading="eager"
                 sizes="(max-width: 1024px) 100vw, (max-width: 1800px) 540px, 680px"
                 className="object-cover object-center"
               />
