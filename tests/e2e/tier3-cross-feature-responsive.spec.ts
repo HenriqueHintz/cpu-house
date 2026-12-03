@@ -211,8 +211,7 @@ test.describe('Tier 3 — Pairwise Cross-Feature, Responsive & Visual Audit Suit
 
     const h1 = page.getByRole('heading', { level: 1 });
     await expect(h1).toBeVisible();
-    // Let the route-entrance transition (app/template.tsx, y: 6 → 0) settle before taking the baseline.
-    // The SSR markup starts translated, so wait until no ancestor of the H1 is still offset (post-hydration).
+    // Guard: no ancestor of the H1 may be translated (a route-entrance offset once left a white strip under the navbar).
     await expect
       .poll(() =>
         h1.evaluate((el) => {
